@@ -51,6 +51,8 @@ Download the `.aab` from the link EAS prints.
    - New accounts require 14-day closed testing with 20 testers before production access. Plan a closed testing track with your referral users.
 5. Set up a **service account** for `eas submit` (optional automation) or upload manually.
 
-## 🔐 Security (do this before publishing)
-- Change the default admin credentials in `mobile/src/screens/AdminLoginScreen.tsx` (currently `admin@qempire.ai` / `QEmpire2024!` — this is public in the repo).
+## 🔐 Security (admin credentials)
+- ✅ Hardcoded admin credentials removed from the code (they were publicly visible).
+- The admin portal now reads credentials from `mobile/app.json` → `expo.extra` (`adminEmail` / `adminPassword`) at build time. If they are empty, the portal stays **locked** in that build.
+- Before building for production: open `mobile/app.json`, set your real email + a strong password in `expo.extra`, build, then clear them back out so they are never committed. Or use EAS secrets with an `app.config.js`.
 - Move any API keys to EAS secrets (`eas secret:create`), never in code.

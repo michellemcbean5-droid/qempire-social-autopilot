@@ -29,14 +29,12 @@ If they are empty, the admin portal stays **locked** in that build. Never commit
 - ✅ **Build Info** — View current version, environment, last deploy date
 
 ### Changing the Admin Password:
-Edit `mobile/src/screens/AdminLoginScreen.tsx`:
-```typescript
-const ADMIN_CREDENTIALS = {
-  email: 'admin@qempire.ai',
-  password: 'YOUR_NEW_PASSWORD',
-};
+Edit `mobile/app.json` → `expo.extra`:
+```json
+"adminEmail": "your-admin@email.com",
+"adminPassword": "YOUR_NEW_PASSWORD"
 ```
-Then rebuild and update the app.
+Then rebuild the app. Never commit real credentials to the repo.
 
 ---
 
