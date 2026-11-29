@@ -2,7 +2,7 @@
   "expo": {
     "name": "Q-Empire Social Autopilot",
     "slug": "qempire-social-autopilot",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
@@ -19,7 +19,10 @@
       "bundleIdentifier": "com.qempire.socialautopilot",
       "buildNumber": "1",
       "infoPlist": {
-        "UIBackgroundModes": ["fetch", "remote-notification"],
+        "UIBackgroundModes": [
+          "fetch",
+          "remote-notification"
+        ],
         "NSCameraUsageDescription": "This app uses the camera to capture images for social media posts.",
         "NSPhotoLibraryUsageDescription": "This app accesses your photos to upload images to social media platforms.",
         "NSMicrophoneUsageDescription": "This app uses the microphone for video content creation."
@@ -31,16 +34,13 @@
         "backgroundColor": "#0A0A1A"
       },
       "package": "com.qempire.socialautopilot",
-      "versionCode": 1,
+      "versionCode": 2,
       "permissions": [
         "INTERNET",
         "ACCESS_NETWORK_STATE",
         "RECEIVE_BOOT_COMPLETED",
         "WAKE_LOCK",
-        "VIBRATE",
-        "CAMERA",
-        "READ_EXTERNAL_STORAGE",
-        "WRITE_EXTERNAL_STORAGE"
+        "VIBRATE"
       ]
     },
     "web": {

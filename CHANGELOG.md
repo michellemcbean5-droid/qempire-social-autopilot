@@ -1,3 +1,27 @@
+## [2.0.0] - 2026-11-29
+
+### 🪄 Magic Edition — Visuals, Features & Play Store Readiness
+
+#### Added
+- **Magic Settings screen** — choose from 5 magical auras (Aurora Nebula, Royal Gold, Inferno Rush, Enchanted Forest, Cyber Sorcery), tune magic intensity, sparkles, glow effects, haptics and entrance animations (persisted).
+- **AuroraBackground component** — animated drifting aurora blobs + twinkling sparkle field that follows the selected aura.
+- **GlassCard & MagicButton components** — glassmorphism cards and glowing gradient buttons with springy press animations.
+- **Trend Radar screen** — viral trend detection with heat scores, momentum, "Ride Now / Prepare / Watch" recommendations and suggested content angles per trend.
+- **Magic Remix screen** — conjure 3 distinct platform-perfect variations of any content (tone shift, hook rewrite, hashtag blending, CTA, character-limit validation).
+- **Empire Achievements screen** — gamification: XP, levels (Apprentice → Mythic Overlord), streaks, 8 unlockable badges with XP rewards.
+- Dashboard "Magic Tools" quick actions row and Settings "Magic" section linking all new screens.
+- Jest test suite for all new engines and stores (src/__tests__/magic.test.ts).
+- Play Store release checklist and privacy policy in docs/.
+
+#### Fixed
+- **Play-blocking bug:** `expo-linear-gradient` was imported by 5 screens but missing from package.json (fresh installs/builds would fail).
+- Removed deprecated `READ_EXTERNAL_STORAGE` / `WRITE_EXTERNAL_STORAGE` Android permissions (Google Play policy).
+
+#### Changed
+- App version bumped to 2.0.0, Android `versionCode` 2.
+
+---
+
 ## [1.0.0] - 2025-01-15
 
 ### 🚀 Initial Release

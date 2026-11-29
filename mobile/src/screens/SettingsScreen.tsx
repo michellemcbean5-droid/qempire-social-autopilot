@@ -175,6 +175,35 @@ export default function SettingsScreen() {
       ],
     },
     {
+      title: 'Magic',
+      items: [
+        {
+          icon: 'auto-fix',
+          title: 'Magic Settings',
+          subtitle: 'Choose your aura, sparkles & glow effects',
+          onPress: () => navigation.navigate('MagicSettings' as never),
+        },
+        {
+          icon: 'trophy',
+          title: 'Empire Achievements',
+          subtitle: 'XP, levels, streaks and badges',
+          onPress: () => navigation.navigate('Achievements' as never),
+        },
+        {
+          icon: 'trending-up',
+          title: 'Trend Radar',
+          subtitle: 'Ride viral waves before the competition',
+          onPress: () => navigation.navigate('TrendRadar' as never),
+        },
+        {
+          icon: 'shuffle-variant',
+          title: 'Magic Remix',
+          subtitle: 'Conjure platform-perfect variations',
+          onPress: () => navigation.navigate('MagicRemix' as never),
+        },
+      ],
+    },
+    {
       title: 'Support',
       items: [
         {

@@ -274,6 +274,53 @@ export default function DashboardScreen() {
         </TouchableOpacity>
       </View>
 
+      {/* Magic Row */}
+      <View style={styles.sectionHeader}>
+        <Ionicons name="sparkles" size={20} color={colors.neonAqua} />
+        <Text style={styles.sectionTitle}>Magic Tools</Text>
+      </View>
+
+      <View style={styles.quickActions}>
+        <TouchableOpacity
+          style={styles.actionButton}
+          onPress={() => navigation.navigate('TrendRadar' as never)}
+        >
+          <LinearGradient
+            colors={[colors.electricBlue, colors.electricPurple]}
+            style={styles.actionGradient}
+          >
+            <Ionicons name="pulse" size={28} color="white" />
+            <Text style={styles.actionText}>Radar</Text>
+          </LinearGradient>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.actionButton}
+          onPress={() => navigation.navigate('MagicRemix' as never)}
+        >
+          <LinearGradient
+            colors={[colors.hotPink, colors.electricYellow]}
+            style={styles.actionGradient}
+          >
+            <Ionicons name="color-wand" size={28} color="white" />
+            <Text style={styles.actionText}>Remix</Text>
+          </LinearGradient>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.actionButton}
+          onPress={() => navigation.navigate('Achievements' as never)}
+        >
+          <LinearGradient
+            colors={[colors.warmGold, colors.hotPink]}
+            style={styles.actionGradient}
+          >
+            <Ionicons name="trophy" size={28} color="white" />
+            <Text style={styles.actionText}>Empire XP</Text>
+          </LinearGradient>
+        </TouchableOpacity>
+      </View>
+
       <View style={styles.bottomSpacer} />
     </ScrollView>
   );

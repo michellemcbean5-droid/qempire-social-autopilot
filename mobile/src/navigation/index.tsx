@@ -35,6 +35,10 @@ import PromoCodeScreen from '@/screens/PromoCodeScreen';
 import ReferralScreen from '@/screens/ReferralScreen';
 import AIFeaturesScreen from '@/screens/AIFeaturesScreen';
 import SupportScreen from '@/screens/SupportScreen';
+import MagicSettingsScreen from '@/screens/MagicSettingsScreen';
+import TrendRadarScreen from '@/screens/TrendRadarScreen';
+import MagicRemixScreen from '@/screens/MagicRemixScreen';
+import AchievementsScreen from '@/screens/AchievementsScreen';
 
 export type RootStackParamList = {
   Onboarding: undefined;
@@ -53,6 +57,10 @@ export type RootStackParamList = {
   Referral: undefined;
   AIFeatures: undefined;
   Support: undefined;
+  MagicSettings: undefined;
+  TrendRadar: undefined;
+  MagicRemix: undefined;
+  Achievements: undefined;
 };
 
 export type MainTabParamList = {
@@ -220,6 +228,26 @@ export default function Navigation() {
               name="Support" 
               component={SupportScreen}
               options={{ title: 'Support' }}
+            />
+            <Stack.Screen 
+              name="MagicSettings" 
+              component={MagicSettingsScreen}
+              options={{ title: 'Magic Settings' }}
+            />
+            <Stack.Screen 
+              name="TrendRadar" 
+              component={TrendRadarScreen}
+              options={{ title: 'Trend Radar' }}
+            />
+            <Stack.Screen 
+              name="MagicRemix" 
+              component={MagicRemixScreen}
+              options={{ title: 'Magic Remix' }}
+            />
+            <Stack.Screen 
+              name="Achievements" 
+              component={AchievementsScreen}
+              options={{ title: 'Achievements' }}
             />
           </>
         )}
