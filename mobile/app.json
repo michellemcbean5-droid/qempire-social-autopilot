@@ -58,7 +58,9 @@
     "extra": {
       "eas": {
         "projectId": "qempire-social-autopilot"
-      }
+      },
+      "adminEmail": "",
+      "adminPassword": ""
     }
   }
 }

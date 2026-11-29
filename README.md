@@ -8,9 +8,16 @@ Q-Empire includes a **built-in admin portal** so you can manage, test, and corre
 3. Scroll down to **"Admin Portal"**
 4. Tap to enter
 
-### Default Admin Credentials:
-- **Email:** `admin@qempire.ai`
-- **Password:** `QEmpire2024!`
+### Admin Credentials (secure — not stored in the repo):
+Admin credentials are injected at build time. Set them right before building:
+
+```json
+// mobile/app.json → expo.extra
+"adminEmail": "your-admin@email.com",
+"adminPassword": "your-strong-password"
+```
+
+If they are empty, the admin portal stays **locked** in that build. Never commit real credentials.
 
 ### What You Can Manage:
 - ✅ **System Status** — Monitor all API connections (Facebook, Instagram, X, TikTok, etc.)

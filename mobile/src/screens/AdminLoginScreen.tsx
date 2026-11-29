@@ -13,11 +13,15 @@ import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 
 import { colors, spacing, borderRadius } from '@/constants/theme';
+import Constants from 'expo-constants';
 import { useAuthStore } from '@/store/authStore';
 
+// Admin credentials are injected at BUILD TIME from app.json "extra"
+// (or EAS environment secrets). Real credentials are never committed to the repo.
+// If they are not configured for this build, the admin portal stays locked.
 const ADMIN_CREDENTIALS = {
-  email: 'admin@qempire.ai',
-  password: 'QEmpire2024!',
+  email: (Constants.expoConfig?.extra?.adminEmail as string) ?? '',
+  password: (Constants.expoConfig?.extra?.adminPassword as string) ?? '',
 };
 
 export default function AdminLoginScreen() {
@@ -32,6 +36,13 @@ export default function AdminLoginScreen() {
   const handleLogin = async () => {
     setError('');
     setLoading(true);
+
+    // Locked unless credentials were injected for this build
+    if (!ADMIN_CREDENTIALS.email || !ADMIN_CREDENTIALS.password) {
+      setError('Admin portal is locked. Admin credentials are not configured in this build.');
+      setLoading(false);
+      return;
+    }
 
     // Simulate network delay for realism
     await new Promise((resolve) => setTimeout(resolve, 800));
