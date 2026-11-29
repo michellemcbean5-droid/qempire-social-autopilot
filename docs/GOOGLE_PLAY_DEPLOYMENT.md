@@ -358,8 +358,8 @@ Once the app is live, you can access the admin portal:
 4. Tap it
 
 ### Login Credentials:
-- **Email:** `admin@qempire.ai`
-- **Password:** `QEmpire2024!`
+- **Email:** `set-admin-email-in-app.json-extra`
+- **Password:** `set-admin-password-in-app.json-extra`
 
 ### What You Can Do:
 - ✅ View system status (all APIs, servers)
@@ -380,8 +380,8 @@ mobile/src/screens/AdminLoginScreen.tsx
 Find:
 ```typescript
 const ADMIN_CREDENTIALS = {
-  email: 'admin@qempire.ai',
-  password: 'QEmpire2024!',
+  email: 'set-admin-email-in-app.json-extra',
+  password: 'set-admin-password-in-app.json-extra',
 };
 ```
 

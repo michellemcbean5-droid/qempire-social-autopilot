@@ -64,8 +64,8 @@ echo 4. Complete store listing (see docs/GOOGLE_PLAY_DEPLOYMENT.md)
 echo 5. Publish!
 echo.
 echo 🔐 Admin Portal Credentials:
-echo    Email: admin@qempire.ai
-echo    Password: QEmpire2024!
+echo    Email: set-admin-email-in-app.json-extra
+echo    Password: set-admin-password-in-app.json-extra
 echo.
 
 pause
