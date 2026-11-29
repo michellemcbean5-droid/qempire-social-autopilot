@@ -144,7 +144,7 @@ export default function AdminLoginScreen() {
             />
 
             <HelperText type="info" style={styles.helperText}>
-              Default: admin@qempire.ai / QEmpire2024!
+              Credentials are set at build time. If this build has none, the portal stays locked.
             </HelperText>
 
             <Button
