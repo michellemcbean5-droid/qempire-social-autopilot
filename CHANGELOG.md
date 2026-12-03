@@ -11,6 +11,7 @@
 - **Empire Achievements screen** — gamification: XP, levels (Apprentice → Mythic Overlord), streaks, 8 unlockable badges with XP rewards.
 - Dashboard "Magic Tools" quick actions row and Settings "Magic" section linking all new screens.
 - Jest test suite for all new engines and stores (src/__tests__/magic.test.ts).
+- **On-device learning layer** — Q-Bot learns from every 👍/👎 you give in Magic Remix: it tracks your favorite tone, winning hooks and hashtags, ranks future variations toward your style, and shows what it has learned on the Achievements screen. The app literally gets smarter the more you use it.
 - Play Store release checklist and privacy policy in docs/.
 
 #### Fixed
