@@ -7,6 +7,7 @@ import GlassCard from '@/components/magic/GlassCard';
 import { useCurrentAura } from '@/store/magicStore';
 import { useGamificationStore, ALL_ACHIEVEMENTS } from '@/store/gamificationStore';
 import { getLevelInfo } from '@/services/magic/gamificationEngine';
+import { useLearningStore, selectProfile } from '@/store/learningStore';
 import { colors, spacing, typography } from '@/constants/theme';
 
 export default function AchievementsScreen() {
@@ -14,6 +15,7 @@ export default function AchievementsScreen() {
   const gam = useGamificationStore();
   const level = getLevelInfo(gam.xp);
   const unlocked = new Set(gam.unlockedAchievements);
+  const learnProfile = selectProfile(useLearningStore(s => ({ entries: s.entries })));
 
   return (
     <View style={styles.container}>
@@ -60,6 +62,21 @@ export default function AchievementsScreen() {
             </View>
           </GlassCard>
 
+          <GlassCard style={styles.learnCard}>
+            <Text style={styles.learnTitle}>🧠 What Q-Bot has learned about you</Text>
+            {learnProfile.totalFeedback === 0 ? (
+              <Text style={styles.learnEmpty}>
+                Rate content with 👍/👎 in Magic Remix and Q-Bot will learn your style and get smarter with every post.
+              </Text>
+            ) : (
+              <>
+                <Text style={styles.learnLine}>Feedback given: {learnProfile.totalFeedback} ({learnProfile.positive} 👍)</Text>
+                <Text style={styles.learnLine}>Favorite tone: {learnProfile.favoriteTone ?? 'still learning…'}</Text>
+                <Text style={styles.learnLine}>Winning hashtags: {learnProfile.topHashtags.slice(0, 5).join(' ') || 'still learning…'}</Text>
+              </>
+            )}
+          </GlassCard>
+
           <View style={styles.badgeGrid}>
             {ALL_ACHIEVEMENTS.map(a => {
               const isUnlocked = unlocked.has(a.id);
@@ -97,6 +114,10 @@ const styles = StyleSheet.create({
   stat: { alignItems: 'center', flex: 1 },
   statValue: { ...typography.h3, color: colors.softWhite, fontWeight: '700' },
   statLabel: { ...typography.caption, color: colors.textSecondary },
+  learnCard: { marginTop: spacing.md },
+  learnTitle: { ...typography.h3, color: colors.softWhite, marginBottom: 6 },
+  learnEmpty: { ...typography.bodySmall, color: colors.textSecondary },
+  learnLine: { ...typography.bodySmall, color: colors.softWhite, marginTop: 2 },
   badgeGrid: { marginTop: spacing.md },
   badgeCard: { marginBottom: spacing.sm },
   badgeEmoji: { fontSize: 30, marginBottom: 4 },

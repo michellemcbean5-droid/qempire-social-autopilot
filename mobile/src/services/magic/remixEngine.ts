@@ -19,6 +19,7 @@ export interface RemixResult {
   hashtags: string[];
   cta: string;
   charCount: number;
+  tone: MagicTone;
 }
 
 const TONE_PACK: Record<MagicTone, { openers: string[]; emoji: string[]; cta: string }> = {
@@ -107,7 +108,7 @@ export function remix(opts: RemixOptions): RemixResult {
   const cta = pack.cta;
   const charCount = `${body}\n\n${cta}${hashtags.length ? ' ' + hashtags.join(' ') : ''}`.length;
 
-  return { hook: opener, body, hashtags, cta, charCount };
+  return { hook: opener, body, hashtags, cta, charCount, tone };
 }
 
 /** Generate N distinct variations (different tone per variation). */

@@ -9,10 +9,12 @@ import { useCurrentAura } from '@/store/magicStore';
 import { useBrandStore } from '@/store/brandStore';
 import { colors, spacing, typography } from '@/constants/theme';
 import { remixBatch, fitsPlatform, platformLimit, RemixResult } from '@/services/magic/remixEngine';
+import { useLearningStore, selectProfile } from '@/store/learningStore';
+import { rankByLearning } from '@/services/magic/learningEngine';
 
 const PLATFORMS = ['X / Twitter', 'Instagram', 'TikTok', 'Facebook', 'LinkedIn'];
 
-function RemixCard({ result, platform }: { result: RemixResult; platform: string }) {
+function RemixCard({ result, platform, onFeedback }: { result: RemixResult; platform: string; onFeedback: (rating: 1 | -1) => void }) {
   const aura = useCurrentAura();
   const fits = fitsPlatform(result, platform);
   return (
@@ -30,7 +32,15 @@ function RemixCard({ result, platform }: { result: RemixResult; platform: string
           <Text key={h} style={[styles.hashtag, { color: aura.accentAlt }]}>{h}</Text>
         ))}
       </View>
-      <MagicButton title="Use This Version" variant="ghost" onPress={() => {}} style={styles.useBtn} />
+      <View style={styles.feedbackRow}>
+        <MagicButton title="Use This Version" variant="ghost" onPress={() => onFeedback(1)} style={styles.useBtn} />
+        <TouchableOpacity style={[styles.thumbBtn, { borderColor: aura.accent + '66' }]} onPress={() => onFeedback(-1)}>
+          <Text style={styles.thumbText}>👎</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={[styles.thumbBtn, { borderColor: aura.accent + '66' }]} onPress={() => onFeedback(1)}>
+          <Text style={styles.thumbText}>👍</Text>
+        </TouchableOpacity>
+      </View>
     </GlassCard>
   );
 }
@@ -44,9 +54,14 @@ export default function MagicRemixScreen() {
 
   const keywords = useMemo(() => brand?.keywords ?? [], [brand]);
 
+  const entries = useLearningStore(s => s.entries);
+  const profile = selectProfile({ entries });
+  const addFeedback = useLearningStore(s => s.addFeedback);
+
   const conjure = () => {
     if (!content.trim()) return;
-    setResults(remixBatch(content.trim(), platform, keywords, 3));
+    const batch = remixBatch(content.trim(), platform, keywords, 3);
+    setResults(rankByLearning(batch, selectProfile(useLearningStore.getState())));
   };
 
   return (
@@ -90,11 +105,21 @@ export default function MagicRemixScreen() {
             <MagicButton title="🪄 Conjure Variations" onPress={conjure} style={styles.conjureBtn} />
           </GlassCard>
 
+          {profile.totalFeedback > 0 && (
+            <Text style={styles.learnedBanner}>
+              🧠 Q-Bot has learned from {profile.totalFeedback} of your ratings{profile.favoriteTone ? " - your favorite tone is \"" + profile.favoriteTone + "\"" : ""} and ranks variations for you.
+            </Text>
+          )}
           {results.map((r, i) => (
             <RemixCard
               key={r.hook + '-' + i}
               result={r}
               platform={platform}
+              onFeedback={(rating) => {
+                addFeedback({ platform, tone: r.tone, hook: r.hook, rating, hashtags: r.hashtags });
+                const next = results.filter((_, j) => j !== i);
+                setResults(rankByLearning([r, ...next], selectProfile(useLearningStore.getState())));
+              }}
             />
           ))}
         </ScrollView>
@@ -139,5 +164,9 @@ const styles = StyleSheet.create({
   cta: { ...typography.bodySmall, color: colors.softWhite, marginBottom: 8 },
   hashtagRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
   hashtag: { ...typography.caption, fontWeight: '600' },
-  useBtn: {},
+  useBtn: { flex: 1 },
+  feedbackRow: { flexDirection: 'row', gap: 8, alignItems: 'center' },
+  thumbBtn: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10 },
+  thumbText: { fontSize: 16 },
+  learnedBanner: { ...typography.bodySmall, color: colors.neonAqua, marginTop: spacing.md, marginBottom: 2 },
 });
