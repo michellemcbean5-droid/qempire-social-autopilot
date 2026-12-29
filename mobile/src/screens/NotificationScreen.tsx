@@ -5,25 +5,15 @@ import {
   ScrollView,
   TouchableOpacity,
 } from 'react-native';
-import {
-  Button,
-  Text,
-  Surface,
-  Chip,
-  Card,
-  IconButton,
-  Badge,
-  Divider,
-} from 'react-native-paper';
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { Button, Text, Surface, Card, IconButton, Badge } from 'react-native-paper';
 
-import { RootStackParamList } from '@/navigation';
+
+
+
 import { useNotificationStore } from '@/store/notificationStore';
 import { colors, spacing, borderRadius, shadows } from '@/constants/theme';
 
 export default function NotificationScreen() {
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { notifications, unreadCount, markAsRead, markAllAsRead, dismissNotification } = useNotificationStore();
   
   const [filter, setFilter] = useState<'all' | 'unread'>('all');

@@ -17,10 +17,10 @@ import {
   IconButton,
   HelperText,
 } from 'react-native-paper';
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
-import { RootStackParamList } from '@/navigation';
+
+
+
 import { useSubscriptionStore } from '@/store/subscriptionStore';
 import { useNotificationStore } from '@/store/notificationStore';
 import { colors, spacing, borderRadius, shadows } from '@/constants/theme';
@@ -34,8 +34,7 @@ const PROMO_CODES = [
 ];
 
 export default function PromoCodeScreen() {
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { applyPromoCode, currentTier } = useSubscriptionStore();
+  const { applyPromoCode } = useSubscriptionStore();
   const { addNotification } = useNotificationStore();
   
   const [code, setCode] = useState('');

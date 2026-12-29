@@ -1,22 +1,6 @@
 import React, { useState } from 'react';
-import {
-  View,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-} from 'react-native';
-import {
-  Button,
-  Text,
-  TextInput,
-  Surface,
-  Chip,
-  Card,
-  IconButton,
-  HelperText,
-  ProgressBar,
-  Divider,
-} from 'react-native-paper';
+import { View, StyleSheet, ScrollView } from 'react-native';
+import { Button, Text, Surface, Chip, Card, IconButton } from 'react-native-paper';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
@@ -31,17 +15,15 @@ import UpgradePrompt from '@/components/UpgradePrompt';
 export default function PlatformDetailScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const route = useRoute();
-  const { platforms, connectPlatform, disconnectPlatform } = usePlatformStore();
-  const { currentTier, getLimits } = useSubscriptionStore();
+  const { platforms, disconnectPlatform } = usePlatformStore();
+  const { getLimits } = useSubscriptionStore();
   const { addNotification } = useNotificationStore();
   
   const platformId = (route.params as any)?.platformId;
   const platform = platforms.find(p => p.id === platformId);
   
-  const [showConnectDialog, setShowConnectDialog] = useState(false);
+  const [, setShowConnectDialog] = useState(false);
   const [showUpgrade, setShowUpgrade] = useState(false);
-  const [credentials, setCredentials] = useState<Record<string, string>>({});
-  const [isConnecting, setIsConnecting] = useState(false);
 
   const limits = getLimits();
   const connectedCount = platforms.filter(p => p.connected).length;
@@ -72,28 +54,6 @@ export default function PlatformDetailScreen() {
       return;
     }
     setShowConnectDialog(true);
-  };
-
-  const handleConnectConfirm = async () => {
-    setIsConnecting(true);
-    try {
-      await connectPlatform(platform.id, credentials);
-      addNotification({
-        type: 'success',
-        title: 'Platform Connected',
-        message: `${platform.name} has been successfully connected.`,
-      });
-      setShowConnectDialog(false);
-      setCredentials({});
-    } catch (error) {
-      addNotification({
-        type: 'error',
-        title: 'Connection Failed',
-        message: `Failed to connect ${platform.name}. Please check your credentials.`,
-      });
-    } finally {
-      setIsConnecting(false);
-    }
   };
 
   const handleDisconnect = () => {
@@ -236,6 +196,16 @@ const styles = StyleSheet.create({
     borderRadius: borderRadius.lg,
     marginBottom: spacing.md,
     ...shadows.md,
+  },
+  headerTitle: {
+    fontSize: 24,
+    fontWeight: '700',
+    color: colors.softWhite,
+    marginBottom: spacing.xs,
+  },
+  headerSubtitle: {
+    fontSize: 14,
+    color: colors.textSecondary,
   },
   headerContent: {
     flexDirection: 'row',

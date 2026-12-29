@@ -1,38 +1,17 @@
 import React, { useState } from 'react';
-import {
-  View,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-} from 'react-native';
-import {
-  Card,
-  Title,
-  Paragraph,
-  Button,
-  Chip,
-  Searchbar,
-  List,
-  Avatar,
-  IconButton,
-  Text,
-  Dialog,
-  Portal,
-  TextInput,
-  Surface,
-} from 'react-native-paper';
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { View, StyleSheet, ScrollView } from 'react-native';
+import { Card, Title, Paragraph, Button, Chip, Searchbar, Text, Dialog, Portal, TextInput, Surface } from 'react-native-paper';
 
-import { RootStackParamList } from '@/navigation';
+
+
+
 import { usePlatformStore } from '@/store/platformStore';
 import { useSubscriptionStore } from '@/store/subscriptionStore';
-import { theme, colors, spacing, borderRadius, shadows } from '@/constants/theme';
+import { colors, spacing, borderRadius, shadows } from '@/constants/theme';
 import { PLATFORM_REGISTRY_MOBILE } from '@/constants/config';
 import UpgradePrompt from '@/components/UpgradePrompt';
 
 export default function PlatformsScreen() {
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { platforms, connectPlatform, disconnectPlatform } = usePlatformStore();
   const { currentTier, getLimits } = useSubscriptionStore();
   

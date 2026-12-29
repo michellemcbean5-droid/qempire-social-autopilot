@@ -1,29 +1,12 @@
 import React, { useState } from 'react';
-import {
-  View,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  Share,
-  Clipboard,
-} from 'react-native';
-import {
-  Button,
-  Text,
-  Surface,
-  Chip,
-  Card,
-  IconButton,
-  ProgressBar,
-  Divider,
-  TextInput,
-} from 'react-native-paper';
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { View, StyleSheet, ScrollView, TouchableOpacity, Share } from 'react-native';
+import { Button, Text, Surface, Chip, Card, IconButton, ProgressBar, Divider } from 'react-native-paper';
 
-import { RootStackParamList } from '@/navigation';
+
+
+
 import { useAuthStore } from '@/store/authStore';
-import { useSubscriptionStore } from '@/store/subscriptionStore';
+
 import { useNotificationStore } from '@/store/notificationStore';
 import { colors, spacing, borderRadius, shadows } from '@/constants/theme';
 import { APP_CONFIG } from '@/constants/config';
@@ -42,9 +25,7 @@ const MOCK_REFERRALS = [
 ];
 
 export default function ReferralScreen() {
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { user } = useAuthStore();
-  const { currentTier } = useSubscriptionStore();
   const { addNotification } = useNotificationStore();
   
   const [referralCode] = useState(user?.id ? `REF-${user.id.slice(-6).toUpperCase()}` : 'REF-LOADING');
@@ -184,7 +165,7 @@ export default function ReferralScreen() {
         <Text style={styles.sectionTitle}>Reward Tiers</Text>
         
         <View style={styles.rewardsList}>
-          {REFERRAL_REWARDS.map((reward, index) => {
+          {REFERRAL_REWARDS.map((reward) => {
             const isUnlocked = referralCount >= reward.referrals;
             const isNext = nextReward?.referrals === reward.referrals;
             

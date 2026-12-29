@@ -8,22 +8,7 @@ import {
   Linking,
   Share,
 } from 'react-native';
-import {
-  Card,
-  Title,
-  Paragraph,
-  Button,
-  Chip,
-  List,
-  Avatar,
-  IconButton,
-  Text,
-  Dialog,
-  Portal,
-  TextInput,
-  Surface,
-  Divider,
-} from 'react-native-paper';
+import { Card, Button, Chip, Avatar, IconButton, Text, Dialog, Portal, TextInput, Surface, Divider } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
@@ -31,14 +16,23 @@ import { RootStackParamList } from '@/navigation';
 import { useAuthStore } from '@/store/authStore';
 import { useSubscriptionStore } from '@/store/subscriptionStore';
 import { useNotificationStore } from '@/store/notificationStore';
-import { theme, colors, spacing, borderRadius, shadows } from '@/constants/theme';
+import { colors, spacing, borderRadius, shadows } from '@/constants/theme';
 import { APP_CONFIG, SUBSCRIPTION_LIMITS } from '@/constants/config';
 import UpgradePrompt from '@/components/UpgradePrompt';
+
+type SettingsItem =
+  | { icon: string; title: string; subtitle: string; onPress: () => void; color?: string }
+  | { icon: string; title: string; subtitle: string; toggle: true; value: boolean; onToggle: React.Dispatch<React.SetStateAction<boolean>> };
+
+interface SettingsSection {
+  title: string;
+  items: SettingsItem[];
+}
 
 export default function SettingsScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { user, logout } = useAuthStore();
-  const { currentTier, setTier, applyPromoCode, applyMasterCode, cancelSubscription } = useSubscriptionStore();
+  const { currentTier, applyPromoCode, applyMasterCode } = useSubscriptionStore();
   const { clearAll } = useNotificationStore();
   
   const [showLogoutDialog, setShowLogoutDialog] = useState(false);
@@ -95,11 +89,7 @@ export default function SettingsScreen() {
     }
   };
 
-  const handleContactSupport = () => {
-    Linking.openURL(`mailto:${APP_CONFIG.supportEmail}`);
-  };
-
-  const settingsSections = [
+  const settingsSections: SettingsSection[] = [
     {
       title: 'Account',
       items: [
@@ -181,25 +171,25 @@ export default function SettingsScreen() {
           icon: 'auto-fix',
           title: 'Magic Settings',
           subtitle: 'Choose your aura, sparkles & glow effects',
-          onPress: () => navigation.navigate('MagicSettings' as never),
+          onPress: () => navigation.navigate('MagicSettings'),
         },
         {
           icon: 'trophy',
           title: 'Empire Achievements',
           subtitle: 'XP, levels, streaks and badges',
-          onPress: () => navigation.navigate('Achievements' as never),
+          onPress: () => navigation.navigate('Achievements'),
         },
         {
           icon: 'trending-up',
           title: 'Trend Radar',
           subtitle: 'Ride viral waves before the competition',
-          onPress: () => navigation.navigate('TrendRadar' as never),
+          onPress: () => navigation.navigate('TrendRadar'),
         },
         {
           icon: 'shuffle-variant',
           title: 'Magic Remix',
           subtitle: 'Conjure platform-perfect variations',
-          onPress: () => navigation.navigate('MagicRemix' as never),
+          onPress: () => navigation.navigate('MagicRemix'),
         },
       ],
     },
@@ -269,7 +259,7 @@ export default function SettingsScreen() {
       </Surface>
 
       {/* Settings Sections */}
-      {settingsSections.map((section, sectionIndex) => (
+      {settingsSections.map((section) => (
         <Card key={section.title} style={styles.sectionCard}>
           <Card.Title 
             title={section.title} 
@@ -281,25 +271,25 @@ export default function SettingsScreen() {
               <React.Fragment key={item.title}>
                 <TouchableOpacity
                   style={styles.settingItem}
-                  onPress={item.onPress}
-                  disabled={item.toggle}
+                  onPress={'onPress' in item ? item.onPress : undefined}
+                  disabled={'toggle' in item}
                 >
                   <View style={styles.settingLeft}>
                     <IconButton
                       icon={item.icon}
                       size={24}
-                      iconColor={item.color || colors.royalBlue}
+                      iconColor={('color' in item && item.color) || colors.royalBlue}
                       style={styles.settingIcon}
                     />
                     <View style={styles.settingText}>
-                      <Text style={[styles.settingTitle, item.color && { color: item.color }]}>
+                      <Text style={[styles.settingTitle, 'color' in item && item.color ? { color: item.color } : undefined]}>
                         {item.title}
                       </Text>
                       <Text style={styles.settingSubtitle}>{item.subtitle}</Text>
                     </View>
                   </View>
                   
-                  {item.toggle ? (
+                  {'toggle' in item ? (
                     <Switch
                       value={item.value}
                       onValueChange={item.onToggle}

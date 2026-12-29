@@ -6,22 +6,13 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import {
-  Button,
-  Text,
-  TextInput,
-  Surface,
-  Chip,
-  Card,
-  IconButton,
-  HelperText,
-} from 'react-native-paper';
+import { Button, Text, TextInput, Surface, Card, IconButton, HelperText } from 'react-native-paper';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import { RootStackParamList } from '@/navigation';
 import { useContentStore } from '@/store/contentStore';
-import { usePlatformStore } from '@/store/platformStore';
+
 import { useNotificationStore } from '@/store/notificationStore';
 import { colors, spacing, borderRadius, shadows } from '@/constants/theme';
 import { PLATFORM_REGISTRY_MOBILE } from '@/constants/config';
@@ -30,7 +21,6 @@ export default function PostEditorScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const route = useRoute();
   const { posts, updatePost, removePost } = useContentStore();
-  const { platforms } = usePlatformStore();
   const { addNotification } = useNotificationStore();
   
   const postId = (route.params as any)?.postId;

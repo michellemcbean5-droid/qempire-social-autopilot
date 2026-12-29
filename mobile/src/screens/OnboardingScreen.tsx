@@ -9,8 +9,8 @@ import {
 } from 'react-native';
 import { Text, Button } from 'react-native-paper';
 import { LinearGradient } from 'expo-linear-gradient';
-import Svg, { Circle, Ellipse, Path, Rect, G, Defs, LinearGradient as SvgGradient, Stop } from 'react-native-svg';
-import { Ionicons } from '@expo/vector-icons';
+import Svg, { Circle, Ellipse, Path, Rect, Defs, LinearGradient as SvgGradient, Stop } from 'react-native-svg';
+
 
 import { colors, spacing, borderRadius } from '@/constants/theme';
 import { useAuthStore } from '@/store/authStore';
@@ -187,7 +187,7 @@ export default function OnboardingScreen() {
         scrollEventThrottle={16}
         style={styles.scrollView}
       >
-        {slides.map((slide, index) => (
+        {slides.map((slide) => (
           <View key={slide.id} style={styles.slide}>
             <View style={styles.characterContainer}>
               {renderCharacter(slide.character)}
