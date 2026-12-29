@@ -60,7 +60,19 @@
         "projectId": "qempire-social-autopilot"
       },
       "adminEmail": "",
-      "adminPassword": ""
+      "adminPassword": "",
+      "aiProviders": {
+        "openai": "",
+        "anthropic": "",
+        "gemini": "",
+        "mistral": "",
+        "groq": "",
+        "deepseek": "",
+        "cohere": "",
+        "huggingface": "",
+        "stability": "",
+        "replicate": ""
+      }
     }
   }
 }
