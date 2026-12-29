@@ -6,25 +6,15 @@ import {
   TouchableOpacity,
   Linking,
 } from 'react-native';
-import {
-  Button,
-  Text,
-  Surface,
-  Chip,
-  Card,
-  IconButton,
-  Divider,
-  List,
-  ProgressBar,
-} from 'react-native-paper';
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { Button, Text, Surface, Chip, Card, IconButton } from 'react-native-paper';
 
-import { RootStackParamList } from '@/navigation';
+
+
+
 import { useSubscriptionStore } from '@/store/subscriptionStore';
 import { useNotificationStore } from '@/store/notificationStore';
 import { colors, spacing, borderRadius, shadows } from '@/constants/theme';
-import { APP_CONFIG } from '@/constants/config';
+
 import UpgradePrompt from '@/components/UpgradePrompt';
 
 const AI_FEATURES = [
@@ -129,12 +119,11 @@ const AI_FEATURES = [
 const TIER_ORDER = ['free', 'basic', 'pro', 'elite'];
 
 export default function AIFeaturesScreen() {
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { currentTier, canUseFeature } = useSubscriptionStore();
+  const { currentTier } = useSubscriptionStore();
   const { addNotification } = useNotificationStore();
   
   const [showUpgrade, setShowUpgrade] = useState(false);
-  const [selectedFeature, setSelectedFeature] = useState<string | null>(null);
+  const [, setSelectedFeature] = useState<string | null>(null);
 
   const getFeatureAvailability = (featureTier: string) => {
     const currentTierIndex = TIER_ORDER.indexOf(currentTier);

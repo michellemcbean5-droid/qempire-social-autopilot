@@ -36,7 +36,7 @@ export default function GenerateContentScreen() {
   const { profile } = useBrandStore();
   const { addPosts, setGenerating, isGenerating, generationProgress } = useContentStore();
   const { platforms } = usePlatformStore();
-  const { currentTier, getLimits, canUseFeature } = useSubscriptionStore();
+  const { getLimits } = useSubscriptionStore();
   const { addNotification } = useNotificationStore();
   
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>(
@@ -111,7 +111,7 @@ export default function GenerateContentScreen() {
         const content = result.content;
         const hashtags = result.hashtags.length > 0
           ? result.hashtags
-          : ['#AI', '#Automation', '#BusinessGrowth', '#Innovation', '#Digital'].slice(0, registry?.hashtags || 5);
+          : ['#AI', '#Automation', '#BusinessGrowth', '#Innovation', '#Digital'].slice(0, 5);
 
         return {
           id: `post_${Date.now()}_${index}`,
@@ -157,7 +157,7 @@ export default function GenerateContentScreen() {
           `🎯 ${profile?.brandName || 'Our brand'} — Where innovation meets execution. Our clients see 3x productivity gains in just 30 days. Your turn?`,
         ];
         const content = templates[index % templates.length];
-        const hashtags = ['#AI', '#Automation', '#BusinessGrowth', '#Innovation', '#Digital'].slice(0, registry?.hashtags || 5);
+        const hashtags = ['#AI', '#Automation', '#BusinessGrowth', '#Innovation', '#Digital'].slice(0, 5);
         return {
           id: `post_${Date.now()}_${index}`,
           batchId: `batch_${Date.now()}`,

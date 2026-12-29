@@ -7,16 +7,7 @@ import {
   ScrollView,
   TouchableOpacity,
 } from 'react-native';
-import {
-  Button,
-  Text,
-  TextInput,
-  Surface,
-  Chip,
-  IconButton,
-  HelperText,
-  Divider,
-} from 'react-native-paper';
+import { Button, Text, TextInput, Surface, HelperText, Divider } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
@@ -178,9 +169,8 @@ export default function LoginScreen() {
             </Text>
           </TouchableOpacity>
 
-          <Divider style={styles.divider}>
-            <Text style={styles.dividerText}>or continue with</Text>
-          </Divider>
+          <Divider style={styles.divider} />
+          <Text style={styles.dividerText}>or continue with</Text>
 
           {/* Social Login */}
           <View style={styles.socialButtons}>

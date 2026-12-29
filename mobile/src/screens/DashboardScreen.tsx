@@ -7,18 +7,18 @@ import {
   TouchableOpacity,
   Dimensions,
 } from 'react-native';
-import { Text, Card, Button, Avatar, Badge, ProgressBar } from 'react-native-paper';
+import { Text, Avatar, Badge, ProgressBar } from 'react-native-paper';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+
+import { RootStackParamList } from '@/navigation';
 
 import { colors, spacing, borderRadius, shadows } from '@/constants/theme';
-import { useAuthStore } from '@/store/authStore';
 import { useSubscriptionStore } from '@/store/subscriptionStore';
 
 const { width } = Dimensions.get('window');
-
-const AnimatedCard = Animated.createAnimatedComponent(Card);
 
 const PLATFORM_DATA = [
   { name: 'Facebook', icon: 'logo-facebook', color: '#1877F2', posts: 142, status: 'active' },
@@ -36,9 +36,8 @@ const STATS_DATA = [
 ];
 
 export default function DashboardScreen() {
-  const navigation = useNavigation();
-  const { user } = useAuthStore();
-  const { tier } = useSubscriptionStore();
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const { currentTier: tier } = useSubscriptionStore();
 
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const slideAnim = useRef(new Animated.Value(30)).current;
@@ -99,7 +98,7 @@ export default function DashboardScreen() {
       <Animated.View style={[
         styles.header,
         { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }
-      ]]}>
+      ]}>
         <View>
           <Text style={styles.greeting}>Good Evening 👋</Text>
           <View style={styles.titleRow}>
@@ -236,7 +235,7 @@ export default function DashboardScreen() {
       <View style={styles.quickActions}>
         <TouchableOpacity
           style={styles.actionButton}
-          onPress={() => navigation.navigate('GenerateContent')}
+          onPress={() => navigation.navigate('GenerateContent', {})}
         >
           <LinearGradient
             colors={[colors.hotPink, colors.electricPurple]}
@@ -283,7 +282,7 @@ export default function DashboardScreen() {
       <View style={styles.quickActions}>
         <TouchableOpacity
           style={styles.actionButton}
-          onPress={() => navigation.navigate('TrendRadar' as never)}
+          onPress={() => navigation.navigate('TrendRadar')}
         >
           <LinearGradient
             colors={[colors.electricBlue, colors.electricPurple]}
@@ -296,7 +295,7 @@ export default function DashboardScreen() {
 
         <TouchableOpacity
           style={styles.actionButton}
-          onPress={() => navigation.navigate('MagicRemix' as never)}
+          onPress={() => navigation.navigate('MagicRemix')}
         >
           <LinearGradient
             colors={[colors.hotPink, colors.electricYellow]}
@@ -309,7 +308,7 @@ export default function DashboardScreen() {
 
         <TouchableOpacity
           style={styles.actionButton}
-          onPress={() => navigation.navigate('Achievements' as never)}
+          onPress={() => navigation.navigate('Achievements')}
         >
           <LinearGradient
             colors={[colors.warmGold, colors.hotPink]}

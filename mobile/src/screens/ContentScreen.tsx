@@ -4,24 +4,9 @@ import {
   StyleSheet,
   ScrollView,
   RefreshControl,
+  TouchableOpacity,
 } from 'react-native';
-import {
-  Card,
-  Title,
-  Paragraph,
-  Button,
-  Chip,
-  List,
-  Avatar,
-  IconButton,
-  Text,
-  Dialog,
-  Portal,
-  TextInput,
-  Surface,
-  Divider,
-  Menu,
-} from 'react-native-paper';
+import { Card, Button, Chip, IconButton, Text, Dialog, Portal, TextInput, Surface } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
@@ -29,18 +14,17 @@ import { RootStackParamList } from '@/navigation';
 import { useContentStore } from '@/store/contentStore';
 import { usePlatformStore } from '@/store/platformStore';
 import { useSubscriptionStore } from '@/store/subscriptionStore';
-import { useBrandStore } from '@/store/brandStore';
-import { theme, colors, spacing, borderRadius, shadows } from '@/constants/theme';
+
+import { colors, spacing, borderRadius, shadows } from '@/constants/theme';
 import { PLATFORM_REGISTRY_MOBILE } from '@/constants/config';
 import UpgradePrompt from '@/components/UpgradePrompt';
-import SkeletonContent from '@/components/SkeletonContent';
+
 
 export default function ContentScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { posts, queue, getStats, isGenerating, isPublishing, generationProgress } = useContentStore();
   const { platforms } = usePlatformStore();
-  const { currentTier, getLimits } = useSubscriptionStore();
-  const { profile } = useBrandStore();
+  const { getLimits } = useSubscriptionStore();
   
   const [refreshing, setRefreshing] = useState(false);
   const [showGenerateDialog, setShowGenerateDialog] = useState(false);

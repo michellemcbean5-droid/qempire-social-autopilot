@@ -6,20 +6,7 @@ import {
   Switch,
   TouchableOpacity,
 } from 'react-native';
-import {
-  Button,
-  Text,
-  TextInput,
-  Surface,
-  Chip,
-  Card,
-  List,
-  IconButton,
-  HelperText,
-  Divider,
-  Dialog,
-  Portal,
-} from 'react-native-paper';
+import { Button, Text, TextInput, Surface, Chip, Card, IconButton, HelperText, Dialog, Portal } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
@@ -46,7 +33,7 @@ const BEST_TIMES = [
 
 export default function AutopilotConfigScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { currentTier, canUseFeature } = useSubscriptionStore();
+  const { canUseFeature } = useSubscriptionStore();
   const { platforms, getConnectedCount } = usePlatformStore();
   const { addNotification } = useNotificationStore();
   

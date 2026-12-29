@@ -6,15 +6,22 @@ import {
   TouchableOpacity,
   Alert,
 } from 'react-native';
-import { Text, Button, Surface, Divider, Switch, List, Badge, Dialog, Portal } from 'react-native-paper';
+import { Text, Button, Surface, Divider, Switch, Dialog, Portal } from 'react-native-paper';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
-import { useNavigation } from '@react-navigation/native';
+
 
 import { colors, spacing, borderRadius } from '@/constants/theme';
 import { useAuthStore } from '@/store/authStore';
 
-const ADMIN_ACTIONS = [
+const ADMIN_ACTIONS: {
+  id: string;
+  title: string;
+  description: string;
+  icon: keyof typeof Ionicons.glyphMap;
+  color: string;
+  badge?: string | null;
+}[] = [
   {
     id: 'content',
     title: 'Content Manager',
@@ -77,8 +84,7 @@ const SYSTEM_STATUS = [
 ];
 
 export default function AdminDashboardScreen() {
-  const navigation = useNavigation();
-  const { adminLogout, isAdmin } = useAuthStore();
+  const { adminLogout } = useAuthStore();
   const [debugMode, setDebugMode] = useState(false);
   const [maintenanceMode, setMaintenanceMode] = useState(false);
   const [confirmDialog, setConfirmDialog] = useState(false);

@@ -6,45 +6,29 @@ import {
   RefreshControl,
   Dimensions,
 } from 'react-native';
-import {
-  Card,
-  Title,
-  Paragraph,
-  Button,
-  Chip,
-  List,
-  Avatar,
-  IconButton,
-  Text,
-  Surface,
-  Divider,
-  DataTable,
-} from 'react-native-paper';
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { Card, Button, Text, Surface, DataTable } from 'react-native-paper';
+
+
 import { LineChart, BarChart, PieChart } from 'react-native-chart-kit';
 
-import { RootStackParamList } from '@/navigation';
+
 import { useContentStore } from '@/store/contentStore';
-import { usePlatformStore } from '@/store/platformStore';
+
 import { useSubscriptionStore } from '@/store/subscriptionStore';
-import { theme, colors, spacing, borderRadius, shadows } from '@/constants/theme';
+import { colors, spacing, borderRadius, shadows } from '@/constants/theme';
 import UpgradePrompt from '@/components/UpgradePrompt';
-import SkeletonAnalytics from '@/components/SkeletonAnalytics';
+
 
 const screenWidth = Dimensions.get('window').width - 32;
 
 export default function AnalyticsScreen() {
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { posts, getStats } = useContentStore();
-  const { platforms } = usePlatformStore();
-  const { currentTier, getLimits, canUseFeature } = useSubscriptionStore();
+  const { canUseFeature } = useSubscriptionStore();
   
   const [refreshing, setRefreshing] = useState(false);
   const [showUpgrade, setShowUpgrade] = useState(false);
   const [timeRange, setTimeRange] = useState<'7d' | '30d' | '90d'>('7d');
 
-  const limits = getLimits();
   const stats = getStats();
   const hasAdvancedAnalytics = canUseFeature('advancedAnalytics');
 
@@ -211,6 +195,8 @@ export default function AnalyticsScreen() {
         <Card.Title title="Platform Performance" titleStyle={styles.chartTitle} />
         <Card.Content>
           <BarChart
+            yAxisLabel=""
+            yAxisSuffix=""
             data={platformData}
             width={screenWidth}
             height={200}
