@@ -5,6 +5,12 @@
  */
 
 import { HF_API_BASE, HF_MODEL_ID, HF_FALLBACK_MODEL } from '@/constants/config';
+import {
+  fetchWithTimeout,
+  generateAIText,
+  isAnyChatProviderConfigured,
+} from '@/services/apiProviders';
+import { extractHashtags } from '@/utils/text';
 
 const HF_API_TOKEN = process.env.EXPO_PUBLIC_HF_API_TOKEN || '';
 
@@ -104,7 +110,7 @@ async function callHFAPI(
     },
   };
 
-  const response = await fetch(`${HF_API_BASE}/models/${model}`, {
+  const response = await fetchWithTimeout(`${HF_API_BASE}/models/${model}`, {
     method: 'POST',
     headers,
     body: JSON.stringify(body),
@@ -144,13 +150,13 @@ export async function generateSocialContent(
   
   try {
     return await callHFAPI(prompt, HF_MODEL_ID, {
-      max_new_tokens: Math.min(maxChars / 3, 512),
+      max_new_tokens: Math.floor(Math.min(maxChars / 3, 512)),
       temperature: 0.75,
     });
   } catch (error) {
     console.warn('Primary model failed, trying fallback:', error);
     return await callHFAPI(prompt, HF_FALLBACK_MODEL, {
-      max_new_tokens: Math.min(maxChars / 3, 512),
+      max_new_tokens: Math.floor(Math.min(maxChars / 3, 512)),
       temperature: 0.75,
     });
   }
@@ -179,8 +185,7 @@ export async function generateBatchContent(
         );
         
         // Extract hashtags from generated content
-        const hashtagRegex = /#[\w]+/g;
-        const hashtags = content.match(hashtagRegex) || [];
+        const hashtags = extractHashtags(content);
         
         // Clean content (remove extra whitespace, ensure it fits)
         const cleanContent = content
@@ -225,12 +230,34 @@ export async function analyzeWebsiteWithAI(
   colorScheme: string[];
 }> {
   const prompt = buildAnalysisPrompt(url, pageText);
-  
+
   try {
-    const rawResponse = await callHFAPI(prompt, HF_MODEL_ID, {
-      max_new_tokens: 1024,
-      temperature: 0.3,
-    });
+    // Prefer any configured provider from the multi-provider AI layer;
+    // fall back to the Hugging Face inference API below.
+    let rawResponse: string | null = null;
+    if (isAnyChatProviderConfigured()) {
+      try {
+        const plainPrompt =
+          `Analyze this website content and extract a structured brand profile.\n\nURL: ${url}\n` +
+          `Content excerpt: ${pageText.substring(0, 3000)}\n\n` +
+          'Extract and return ONLY a JSON object with this exact structure: ' +
+          '{"brandName": string, "description": string, "keywords": [up to 5 strings], ' +
+          '"tone": one of professional|casual|playful|authoritative|friendly|luxury|edgy, ' +
+          '"productsServices": [up to 5 strings], "targetAudience": string, ' +
+          '"contentThemes": [up to 5 strings], "colorScheme": [up to 3 hex codes]}. ' +
+          'Return ONLY valid JSON.';
+        const result = await generateAIText(plainPrompt, { temperature: 0.3, maxTokens: 1024 });
+        rawResponse = result.text;
+      } catch (providerError) {
+        console.warn('Provider-layer analysis failed, using Hugging Face:', providerError);
+      }
+    }
+    if (rawResponse === null) {
+      rawResponse = await callHFAPI(prompt, HF_MODEL_ID, {
+        max_new_tokens: 1024,
+        temperature: 0.3,
+      });
+    }
     
     // Extract JSON from response (model may wrap in markdown)
     const jsonMatch = rawResponse.match(/\{[\s\S]*\}/);
@@ -286,6 +313,24 @@ Original: "${baseContent}"
 Return ONLY the alternatives, one per line, no numbering, no explanations.[/INST]`;
 
   try {
+    // Prefer any configured provider from the multi-provider AI layer.
+    if (isAnyChatProviderConfigured()) {
+      try {
+        const { text } = await generateAIText(
+          `Generate ${count} alternative versions of this social media post. Each should be different in tone or angle but equally engaging. Return ONLY the alternatives, one per line, no numbering, no explanations.\n\nOriginal: "${baseContent}"`,
+          { temperature: 0.9, maxTokens: 1024 }
+        );
+        const variations = text
+          .split('\n')
+          .map(line => line.trim())
+          .filter(line => line.length > 20 && !line.startsWith('[') && !line.startsWith('</'));
+        if (variations.length > 0) {
+          return variations;
+        }
+      } catch (providerError) {
+        console.warn('Provider-layer variations failed, using Hugging Face:', providerError);
+      }
+    }
     const response = await callHFAPI(prompt, HF_MODEL_ID, {
       max_new_tokens: 1024,
       temperature: 0.9,

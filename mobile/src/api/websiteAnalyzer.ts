@@ -5,6 +5,7 @@
  */
 
 import { analyzeWebsiteWithAI, checkHFAvailability } from './huggingface';
+import { fetchWithTimeout } from '@/services/apiProviders';
 
 interface WebsiteAnalysisResult {
   url: string;
@@ -50,7 +51,8 @@ async function fetchWebsiteContent(url: string): Promise<string> {
 
   for (const proxyUrl of corsProxies) {
     try {
-      const response = await fetch(proxyUrl, { timeout: 15000 } as any);
+      // Real timeout via AbortController — fetch has no `timeout` option.
+      const response = await fetchWithTimeout(proxyUrl, {}, 15000);
       if (response.ok) {
         const html = await response.text();
         return extractTextFromHTML(html);

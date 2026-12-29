@@ -1,12 +1,24 @@
 import { useEffect } from 'react';
 import * as Notifications from 'expo-notifications';
 import * as Device from 'expo-device';
+import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
 export async function registerForPushNotifications() {
   if (!Device.isDevice) {
     console.log('Push notifications not available on simulator');
     return undefined;
+  }
+
+  // Android notification channel must be created before requesting a
+  // token. (This block previously sat after a `return`, unreachable.)
+  if (Platform.OS === 'android') {
+    await Notifications.setNotificationChannelAsync('default', {
+      name: 'default',
+      importance: Notifications.AndroidImportance.MAX,
+      vibrationPattern: [0, 250, 250, 250],
+      lightColor: '#4169E1',
+    });
   }
 
   const { status: existingStatus } = await Notifications.getPermissionsAsync();
@@ -23,9 +35,13 @@ export async function registerForPushNotifications() {
   }
 
   try {
-    const token = await Notifications.getExpoPushTokenAsync({
-      projectId: 'your-project-id', // Replace with actual Expo project ID
-    });
+    // Project ID comes from the app config, never a placeholder string.
+    const projectId = Constants.expoConfig?.extra?.eas?.projectId as
+      | string
+      | undefined;
+    const token = await Notifications.getExpoPushTokenAsync(
+      projectId ? { projectId } : undefined
+    );
     console.log('Push token:', token.data);
     return token.data;
   } catch (error) {
@@ -33,15 +49,6 @@ export async function registerForPushNotifications() {
   }
 
   return undefined;
-
-  if (Platform.OS === 'android') {
-    await Notifications.setNotificationChannelAsync('default', {
-      name: 'default',
-      importance: Notifications.AndroidImportance.MAX,
-      vibrationPattern: [0, 250, 250, 250],
-      lightColor: '#4169E1',
-    });
-  }
 }
 
 export function useNotifications() {
