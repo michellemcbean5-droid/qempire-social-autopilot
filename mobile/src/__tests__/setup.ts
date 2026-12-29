@@ -1,6 +1,62 @@
 import '@testing-library/jest-native/extend-expect';
 import 'react-native-gesture-handler/jestSetup';
 
+
+// Mock react-native-svg (native codegen components are unavailable under Jest)
+jest.mock('react-native-svg', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  const stub = (name) => {
+    const C = ({ children }) => React.createElement(View, { testID: name }, children);
+    C.displayName = name;
+    return C;
+  };
+  const Svg = stub('Svg');
+  return {
+    __esModule: true,
+    default: Svg,
+    Svg,
+    Circle: stub('Circle'),
+    Ellipse: stub('Ellipse'),
+    Path: stub('Path'),
+    Rect: stub('Rect'),
+    Line: stub('Line'),
+    Polygon: stub('Polygon'),
+    Polyline: stub('Polyline'),
+    G: stub('G'),
+    Defs: stub('Defs'),
+    LinearGradient: stub('SvgLinearGradient'),
+    RadialGradient: stub('SvgRadialGradient'),
+    Stop: stub('Stop'),
+    Text: stub('SvgText'),
+    TSpan: stub('TSpan'),
+    Use: stub('Use'),
+    Symbol: stub('Symbol'),
+    ClipPath: stub('ClipPath'),
+    Mask: stub('Mask'),
+  };
+});
+
+// Mock @expo/vector-icons (expo-asset/font loading is unavailable under Jest)
+jest.mock('@expo/vector-icons', () => {
+  const React = require('react');
+  const { Text } = require('react-native');
+  const createIcon = (name) => {
+    const Icon = ({ name: iconName }) => React.createElement(Text, null, iconName || name);
+    Icon.glyphMap = {};
+    return Icon;
+  };
+  return {
+    Ionicons: createIcon('Ionicons'),
+    MaterialIcons: createIcon('MaterialIcons'),
+    FontAwesome: createIcon('FontAwesome'),
+    AntDesign: createIcon('AntDesign'),
+    Entypo: createIcon('Entypo'),
+    Feather: createIcon('Feather'),
+    MaterialCommunityIcons: createIcon('MaterialCommunityIcons'),
+  };
+});
+
 // Mock react-native-reanimated
 jest.mock('react-native-reanimated', () => {
   const Reanimated = require('react-native-reanimated/mock');
@@ -61,9 +117,25 @@ jest.mock('react-native-paper', () => {
   const React = require('react');
   const { View, Text, TouchableOpacity } = require('react-native');
   
+  const md3Colors = {
+    primary: '', onPrimary: '', primaryContainer: '', onPrimaryContainer: '',
+    secondary: '', onSecondary: '', secondaryContainer: '', onSecondaryContainer: '',
+    tertiary: '', onTertiary: '', tertiaryContainer: '', onTertiaryContainer: '',
+    error: '', onError: '', errorContainer: '', onErrorContainer: '',
+    background: '', onBackground: '', surface: '', onSurface: '',
+    surfaceVariant: '', onSurfaceVariant: '', outline: '', outlineVariant: '',
+    shadow: '', scrim: '', inverseSurface: '', inverseOnSurface: '', inversePrimary: '',
+    elevation: { level0: '', level1: '', level2: '', level3: '', level4: '', level5: '' },
+    surfaceDisabled: '', onSurfaceDisabled: '', backdrop: '',
+  };
+  const md3Theme = { dark: false, roundness: 4, colors: md3Colors, fonts: {}, animation: { scale: 1.0 } };
+
   return {
     Provider: ({ children }) => children,
+    PaperProvider: ({ children }) => children,
     DefaultTheme: {},
+    MD3DarkTheme: { ...md3Theme, dark: true },
+    MD3LightTheme: md3Theme,
     Button: ({ children, onPress, ...props }) => (
       React.createElement(TouchableOpacity, { onPress, testID: props.testID, ...props },
         React.createElement(Text, null, children)

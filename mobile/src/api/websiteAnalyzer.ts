@@ -82,7 +82,7 @@ function extractTextFromHTML(html: string): string {
 /**
  * Extract social links from HTML
  */
-function extractSocialLinks(html: string, baseUrl: string): Array<{ platform: string; url: string }> {
+function extractSocialLinks(html: string, _baseUrl: string): Array<{ platform: string; url: string }> {
   const socialPatterns = [
     { platform: 'facebook', regex: /facebook\.com\/[\w.-]+/i },
     { platform: 'twitter', regex: /twitter\.com\/[\w_]+/i },
@@ -202,8 +202,8 @@ export async function analyzeWebsite(url: string): Promise<WebsiteAnalysisResult
 export function isValidURL(url: string): boolean {
   try {
     const normalized = url.startsWith('http') ? url : `https://${url}`;
-    new URL(normalized);
-    return true;
+    const parsed = new URL(normalized);
+    return parsed.hostname.includes('.');
   } catch {
     return false;
   }

@@ -1,4 +1,5 @@
 import { generateSocialContent, analyzeWebsiteWithAI, checkHFAvailability } from '@/api/huggingface';
+import { analyzeWebsite, isValidURL } from '@/api/websiteAnalyzer';
 
 describe('HuggingFace API', () => {
   beforeEach(() => {
@@ -122,7 +123,6 @@ describe('Website Analyzer', () => {
       text: () => Promise.resolve(html),
     });
 
-    const { analyzeWebsite } = await import('@/api/websiteAnalyzer');
     const result = await analyzeWebsite('https://testbrand.com');
 
     expect(result.brandName).toBe('Testbrand');
@@ -130,8 +130,7 @@ describe('Website Analyzer', () => {
   });
 
   it('should validate URLs correctly', async () => {
-    const { isValidURL } = await import('@/api/websiteAnalyzer');
-    
+
     expect(isValidURL('https://example.com')).toBe(true);
     expect(isValidURL('example.com')).toBe(true);
     expect(isValidURL('not-a-url')).toBe(false);

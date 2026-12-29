@@ -5,7 +5,7 @@ import { PaperProvider } from 'react-native-paper';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import Toast from 'react-native-toast-message';
 import * as Notifications from 'expo-notifications';
-import * as SplashScreen from 'expo-splash-screen';
+import * as ExpoSplashScreen from 'expo-splash-screen';
 import { View, StyleSheet } from 'react-native';
 import { ActivityIndicator } from 'react-native-paper';
 
@@ -19,7 +19,7 @@ import { initializeDeepLinks } from '@/utils/deepLinks';
 import { registerForPushNotifications } from '@/utils/notifications';
 
 // Keep splash screen visible while loading
-SplashScreen.preventAutoHideAsync();
+ExpoSplashScreen.preventAutoHideAsync();
 
 // Configure notifications
 Notifications.setNotificationHandler({
@@ -64,7 +64,7 @@ export default function App() {
 
   const onLayoutRootView = useCallback(async () => {
     if (appReady && !showSplash) {
-      await SplashScreen.hideAsync();
+      await ExpoSplashScreen.hideAsync();
     }
   }, [appReady, showSplash]);
 

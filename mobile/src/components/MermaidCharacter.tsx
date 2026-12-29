@@ -1,8 +1,8 @@
 import React, { useEffect, useRef } from 'react';
-import { View, StyleSheet, Animated, Dimensions } from 'react-native';
+import { StyleSheet, Animated } from 'react-native';
 import Svg, { Circle, Ellipse, Path, G, Defs, LinearGradient, Stop, RadialGradient } from 'react-native-svg';
 
-const { width } = Dimensions.get('window');
+const AnimatedG = Animated.createAnimatedComponent(G);
 
 interface MermaidProps {
   size?: number;
@@ -201,16 +201,9 @@ export default function MermaidCharacter({ size = 200, animated = true, style }:
         />
 
         {/* Bubble particles */}
-        <Circle cx="60" cy="50" r="3" fill="#00FFFF" opacity="0.5">
-          <animate attributeName="cy" values="50;30;50" dur="3s" repeatCount="indefinite" />
-          <animate attributeName="opacity" values="0.5;0.8;0.5" dur="3s" repeatCount="indefinite" />
-        </Circle>
-        <Circle cx="140" cy="80" r="2" fill="#00FFFF" opacity="0.4">
-          <animate attributeName="cy" values="80;60;80" dur="2.5s" repeatCount="indefinite" />
-        </Circle>
-        <Circle cx="50" cy="100" r="2.5" fill="#00FFFF" opacity="0.3">
-          <animate attributeName="cy" values="100;70;100" dur="3.5s" repeatCount="indefinite" />
-        </Circle>
+        <Circle cx="60" cy="50" r="3" fill="#00FFFF" opacity="0.5" />
+        <Circle cx="140" cy="80" r="2" fill="#00FFFF" opacity="0.4" />
+        <Circle cx="50" cy="100" r="2.5" fill="#00FFFF" opacity="0.3" />
       </Svg>
     </Animated.View>
   );
