@@ -21,7 +21,7 @@ export default function UpgradePrompt({ visible, onDismiss, feature }: UpgradePr
 
   const handleUpgrade = () => {
     onDismiss();
-    navigation.navigate('Subscription');
+    navigation.navigate('Subscription', { source: 'UpgradePrompt' });
   };
 
   const nextTier = currentTier === 'free' ? 'basic' : 

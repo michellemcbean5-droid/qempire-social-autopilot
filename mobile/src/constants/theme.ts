@@ -24,6 +24,13 @@ export const colors = {
   error: '#EF4444',
   info: '#3B82F6',
 
+  // UI Surface Colors (used across screens via the flat palette)
+  textSecondary: '#A0A0C0',
+  textMuted: '#6B7280',
+  border: '#2a2a4e',
+  card: '#12122e',
+  cardHighlight: '#1a1a3e',
+
   // Tier Colors
   tierFree: '#6B7280',
   tierBasic: '#3B82F6',
@@ -31,7 +38,24 @@ export const colors = {
   tierElite: '#D4AF37',
 };
 
-export const theme: MD3Theme = {
+export type AppColors = MD3Theme['colors'] & {
+  success: string;
+  warning: string;
+  info: string;
+  text: string;
+  textSecondary: string;
+  textMuted: string;
+  border: string;
+  card: string;
+  cardHighlight: string;
+  accent: string;
+  gradientStart: string;
+  gradientEnd: string;
+};
+
+export type AppTheme = Omit<MD3Theme, 'colors'> & { colors: AppColors };
+
+export const theme: AppTheme = {
   ...MD3DarkTheme,
   colors: {
     ...MD3DarkTheme.colors,
@@ -94,7 +118,6 @@ export const theme: MD3Theme = {
   },
 };
 
-export type AppTheme = typeof theme;
 
 export const spacing = {
   xs: 4,

@@ -5,7 +5,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 
 import { useAuthStore } from '@/store/authStore';
-import { useSubscriptionStore } from '@/store/subscriptionStore';
+
 import { theme } from '@/constants/theme';
 
 // Auth Screens
@@ -128,7 +128,7 @@ function MainTabNavigator() {
 }
 
 export default function Navigation() {
-  const { isAuthenticated, hasCompletedOnboarding, isAdmin } = useAuthStore();
+  const { isAuthenticated, hasCompletedOnboarding } = useAuthStore();
 
   return (
     <NavigationContainer>

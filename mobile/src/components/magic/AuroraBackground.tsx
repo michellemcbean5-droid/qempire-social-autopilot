@@ -162,8 +162,8 @@ export default function AuroraBackground() {
           />
         </>
       )}
-      {sparkleViews.map(s => (
-        <Sparkle key={s.key} {...s} />
+      {sparkleViews.map(({ key, ...s }) => (
+        <Sparkle key={key} {...s} />
       ))}
     </View>
   );

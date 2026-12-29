@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from 'react';
-import { View, StyleSheet, Animated } from 'react-native';
+import { StyleSheet, Animated } from 'react-native';
 import Svg, { Circle, Ellipse, Path, G, Defs, LinearGradient, Stop, RadialGradient } from 'react-native-svg';
+
+const AnimatedG = Animated.createAnimatedComponent(G);
 
 interface SonProps {
   size?: number;
@@ -137,12 +139,8 @@ export default function SonCharacter({ size = 160, animated = true, style }: Son
         <Path d="M70,32 Q75,28 80,31" stroke="#1A1A1A" strokeWidth="2.5" fill="none" strokeLinecap="round" />
 
         {/* Sparkle effects */}
-        <Path d="M40,40 L42,45 L47,47 L42,49 L40,54 L38,49 L33,47 L38,45 Z" fill="#FFD700" opacity="0.6">
-          <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite" />
-        </Path>
-        <Path d="M120,35 L121,38 L124,39 L121,40 L120,43 L119,40 L116,39 L119,38 Z" fill="#FFD700" opacity="0.5">
-          <animate attributeName="opacity" values="0.5;0.9;0.5" dur="1.5s" repeatCount="indefinite" />
-        </Path>
+        <Path d="M40,40 L42,45 L47,47 L42,49 L40,54 L38,49 L33,47 L38,45 Z" fill="#FFD700" opacity="0.6" />
+        <Path d="M120,35 L121,38 L124,39 L121,40 L120,43 L119,40 L116,39 L119,38 Z" fill="#FFD700" opacity="0.5" />
       </Svg>
     </Animated.View>
   );

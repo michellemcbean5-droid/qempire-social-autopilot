@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from 'react';
-import { View, StyleSheet, Animated } from 'react-native';
+import { StyleSheet, Animated } from 'react-native';
 import Svg, { Circle, Ellipse, Path, G, Defs, LinearGradient, Stop, RadialGradient, Rect } from 'react-native-svg';
+
+const AnimatedG = Animated.createAnimatedComponent(G);
 
 interface QBotProps {
   size?: number;
@@ -106,10 +108,7 @@ export default function QBotCharacter({ size = 180, animated = true, style, mood
         </Defs>
 
         {/* Shadow */}
-        <Ellipse cx="90" cy="195" rx="50" ry="8" fill="#000" opacity="0.3">
-          <animate attributeName="rx" values="50;45;50" dur="3s" repeatCount="indefinite" />
-          <animate attributeName="opacity" values="0.3;0.2;0.3" dur="3s" repeatCount="indefinite" />
-        </Ellipse>
+        <Ellipse cx="90" cy="195" rx="50" ry="8" fill="#000" opacity="0.3" />
 
         {/* Body */}
         <Path
@@ -129,10 +128,7 @@ export default function QBotCharacter({ size = 180, animated = true, style, mood
         <Path d="M93,143 L97,147" stroke="#FFF" strokeWidth="2" strokeLinecap="round" />
 
         {/* Chest glow pulse */}
-        <Circle cx="90" cy="140" r="22" fill="url(#chestGlow)" opacity="0.2">
-          <animate attributeName="r" values="22;28;22" dur="2s" repeatCount="indefinite" />
-          <animate attributeName="opacity" values="0.2;0.4;0.2" dur="2s" repeatCount="indefinite" />
-        </Circle>
+        <Circle cx="90" cy="140" r="22" fill="url(#chestGlow)" opacity="0.2" />
 
         {/* Shoulders */}
         <Ellipse cx="35" cy="105" rx="18" ry="12" fill="url(#botBody)" stroke="#2a2a5e" strokeWidth="2" />
@@ -190,33 +186,18 @@ export default function QBotCharacter({ size = 180, animated = true, style, mood
 
         {/* Antenna */}
         <Path d="M90,28 L90,12" stroke="#3a3a6e" strokeWidth="3" strokeLinecap="round" />
-        <Circle cx="90" cy="8" r="6" fill="url(#antennaGrad)">
-          <animate attributeName="r" values="6;8;6" dur="1s" repeatCount="indefinite" />
-          <animate attributeName="opacity" values="1;0.7;1" dur="1s" repeatCount="indefinite" />
-        </Circle>
-        <Circle cx="90" cy="8" r="12" fill="#00FFFF" opacity="0.15">
-          <animate attributeName="r" values="12;16;12" dur="1s" repeatCount="indefinite" />
-        </Circle>
+        <Circle cx="90" cy="8" r="6" fill="url(#antennaGrad)" />
+        <Circle cx="90" cy="8" r="12" fill="#00FFFF" opacity="0.15" />
 
         {/* Ear / side panels */}
         <Rect x="48" y="55" width="6" height="20" rx="3" fill="#2a2a5e" stroke="#3a3a6e" strokeWidth="1" />
         <Rect x="126" y="55" width="6" height="20" rx="3" fill="#2a2a5e" stroke="#3a3a6e" strokeWidth="1" />
 
         {/* Data particles floating around */}
-        <Circle cx="30" cy="50" r="2" fill="#00FFFF" opacity="0.6">
-          <animate attributeName="cy" values="50;30;50" dur="2.5s" repeatCount="indefinite" />
-          <animate attributeName="opacity" values="0.6;0;0.6" dur="2.5s" repeatCount="indefinite" />
-        </Circle>
-        <Circle cx="150" cy="70" r="2" fill="#BF00FF" opacity="0.5">
-          <animate attributeName="cy" values="70;50;70" dur="3s" repeatCount="indefinite" />
-          <animate attributeName="opacity" values="0.5;0;0.5" dur="3s" repeatCount="indefinite" />
-        </Circle>
-        <Circle cx="40" cy="170" r="1.5" fill="#4169E1" opacity="0.4">
-          <animate attributeName="cy" values="170;150;170" dur="2s" repeatCount="indefinite" />
-        </Circle>
-        <Circle cx="140" cy="160" r="1.5" fill="#00FF00" opacity="0.4">
-          <animate attributeName="cy" values="160;140;160" dur="2.8s" repeatCount="indefinite" />
-        </Circle>
+        <Circle cx="30" cy="50" r="2" fill="#00FFFF" opacity="0.6" />
+        <Circle cx="150" cy="70" r="2" fill="#BF00FF" opacity="0.5" />
+        <Circle cx="40" cy="170" r="1.5" fill="#4169E1" opacity="0.4" />
+        <Circle cx="140" cy="160" r="1.5" fill="#00FF00" opacity="0.4" />
       </Svg>
     </Animated.View>
   );

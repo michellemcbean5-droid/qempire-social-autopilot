@@ -2,8 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { View, StyleSheet, Animated, Dimensions, Easing } from 'react-native';
 import { Text } from 'react-native-paper';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Ionicons } from '@expo/vector-icons';
-import Svg, { Circle, Ellipse, Path, Rect, G } from 'react-native-svg';
+import Svg, { Circle, Ellipse, Path, Rect, G, Defs, Stop, LinearGradient as SvgLinearGradient } from 'react-native-svg';
 
 import { colors, spacing, borderRadius } from '@/constants/theme';
 
@@ -14,26 +13,13 @@ interface SplashScreenProps {
 }
 
 // Animated SVG Components
-const AnimatedSvg = Animated.createAnimatedComponent(Svg);
 const AnimatedG = Animated.createAnimatedComponent(G);
 
 const QBotCharacter = ({ scaleAnim }: { scaleAnim: Animated.Value }) => (
-  <AnimatedG
-    style={{
-      transform: [
-        { translateX: 120 },
-        { translateY: 20 },
-        { scale: scaleAnim },
-      ],
-    }}
-  >
+  <AnimatedG translateX={120} translateY={20} scaleX={scaleAnim} scaleY={scaleAnim}>
     {/* Antenna */}
     <Rect x="28" y="-15" width="4" height="15" fill={colors.electricYellow} rx="2" />
-    <Circle cx="30" cy="-18" r="6" fill={colors.hotPink}>
-      <AnimatedG>
-        <Circle cx="30" cy="-18" r="6" fill={colors.hotPink} />
-      </AnimatedG>
-    </Circle>
+    <Circle cx="30" cy="-18" r="6" fill={colors.hotPink} />
     {/* Body */}
     <Rect x="0" y="0" width="60" height="50" rx="15" fill="url(#botGradient)" />
     {/* Eyes */}
@@ -49,13 +35,9 @@ const QBotCharacter = ({ scaleAnim }: { scaleAnim: Animated.Value }) => (
 
 const MermaidCharacter = ({ swayAnim }: { swayAnim: Animated.Value }) => (
   <AnimatedG
-    style={{
-      transform: [
-        { translateX: 30 },
-        { translateY: 10 },
-        { rotate: swayAnim.interpolate({ inputRange: [-1, 1], outputRange: ['-5deg', '5deg'] }) },
-      ],
-    }}
+    translateX={30}
+    translateY={10}
+    rotation={swayAnim.interpolate({ inputRange: [-1, 1], outputRange: [-5, 5] })}
   >
     {/* Hair - Blonde flowing */}
     <Ellipse cx="50" cy="15" rx="25" ry="20" fill="url(#hairGradient)" />
@@ -81,14 +63,7 @@ const MermaidCharacter = ({ swayAnim }: { swayAnim: Animated.Value }) => (
 );
 
 const SonCharacter = ({ bounceAnim }: { bounceAnim: Animated.Value }) => (
-  <AnimatedG
-    style={{
-      transform: [
-        { translateX: 100 },
-        { translateY: bounceAnim },
-      ],
-    }}
-  >
+  <AnimatedG translateX={100} translateY={bounceAnim}>
     {/* Head */}
     <Circle cx="30" cy="15" r="15" fill="#CD853F" />
     {/* Hair */}
@@ -235,43 +210,43 @@ export default function SplashScreen({ onAnimationComplete }: SplashScreenProps)
           <View style={styles.characterScene}>
             <Svg width={width} height={200} viewBox="0 0 200 200">
               <Defs>
-                <LinearGradient id="botGradient" x1="0" y1="0" x2="60" y2="50" gradientUnits="userSpaceOnUse">
+                <SvgLinearGradient id="botGradient" x1="0" y1="0" x2="60" y2="50" gradientUnits="userSpaceOnUse">
                   <Stop offset="0" stopColor={colors.electricBlue} />
                   <Stop offset="1" stopColor={colors.electricPurple} />
-                </LinearGradient>
-                <LinearGradient id="hairGradient" x1="25" y1="0" x2="75" y2="30" gradientUnits="userSpaceOnUse">
+                </SvgLinearGradient>
+                <SvgLinearGradient id="hairGradient" x1="25" y1="0" x2="75" y2="30" gradientUnits="userSpaceOnUse">
                   <Stop offset="0" stopColor="#FFD700" />
                   <Stop offset="0.5" stopColor="#FFA500" />
                   <Stop offset="1" stopColor="#FF8C00" />
-                </LinearGradient>
-                <LinearGradient id="hairGradient2" x1="25" y1="5" x2="65" y2="25" gradientUnits="userSpaceOnUse">
+                </SvgLinearGradient>
+                <SvgLinearGradient id="hairGradient2" x1="25" y1="5" x2="65" y2="25" gradientUnits="userSpaceOnUse">
                   <Stop offset="0" stopColor="#FFD700" />
                   <Stop offset="1" stopColor="#FFA500" />
-                </LinearGradient>
-                <LinearGradient id="hairGradient3" x1="37" y1="2" x2="73" y2="28" gradientUnits="userSpaceOnUse">
+                </SvgLinearGradient>
+                <SvgLinearGradient id="hairGradient3" x1="37" y1="2" x2="73" y2="28" gradientUnits="userSpaceOnUse">
                   <Stop offset="0" stopColor="#FFA500" />
                   <Stop offset="1" stopColor="#FF8C00" />
-                </LinearGradient>
-                <LinearGradient id="mermaidBodyGradient" x1="35" y1="52" x2="65" y2="92" gradientUnits="userSpaceOnUse">
+                </SvgLinearGradient>
+                <SvgLinearGradient id="mermaidBodyGradient" x1="35" y1="52" x2="65" y2="92" gradientUnits="userSpaceOnUse">
                   <Stop offset="0" stopColor={colors.hotPink} />
                   <Stop offset="1" stopColor="#FF6B9D" />
-                </LinearGradient>
-                <LinearGradient id="tailGradient" x1="10" y1="92" x2="50" y2="125" gradientUnits="userSpaceOnUse">
+                </SvgLinearGradient>
+                <SvgLinearGradient id="tailGradient" x1="10" y1="92" x2="50" y2="125" gradientUnits="userSpaceOnUse">
                   <Stop offset="0" stopColor={colors.electricBlue} />
                   <Stop offset="1" stopColor={colors.electricPurple} />
-                </LinearGradient>
-                <LinearGradient id="tailGradient2" x1="50" y1="92" x2="90" y2="125" gradientUnits="userSpaceOnUse">
+                </SvgLinearGradient>
+                <SvgLinearGradient id="tailGradient2" x1="50" y1="92" x2="90" y2="125" gradientUnits="userSpaceOnUse">
                   <Stop offset="0" stopColor={colors.electricPurple} />
                   <Stop offset="1" stopColor={colors.electricBlue} />
-                </LinearGradient>
-                <LinearGradient id="tailFinGradient" x1="30" y1="110" x2="70" y2="126" gradientUnits="userSpaceOnUse">
+                </SvgLinearGradient>
+                <SvgLinearGradient id="tailFinGradient" x1="30" y1="110" x2="70" y2="126" gradientUnits="userSpaceOnUse">
                   <Stop offset="0" stopColor={colors.electricYellow} />
                   <Stop offset="1" stopColor="#FFD700" />
-                </LinearGradient>
-                <LinearGradient id="shirtGradient" x1="15" y1="30" x2="45" y2="65" gradientUnits="userSpaceOnUse">
+                </SvgLinearGradient>
+                <SvgLinearGradient id="shirtGradient" x1="15" y1="30" x2="45" y2="65" gradientUnits="userSpaceOnUse">
                   <Stop offset="0" stopColor={colors.electricYellow} />
                   <Stop offset="1" stopColor="#FFA500" />
-                </LinearGradient>
+                </SvgLinearGradient>
               </Defs>
 
               <MermaidCharacter swayAnim={mermaidSwayAnim} />

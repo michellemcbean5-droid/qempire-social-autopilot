@@ -1,6 +1,6 @@
 import React from 'react';
-import { View, StyleSheet, Text } from 'react-native';
-import { Card, Surface, ProgressBar } from 'react-native-paper';
+import { View, StyleSheet } from 'react-native';
+import { Card, Surface } from 'react-native-paper';
 import { colors, spacing, borderRadius, shadows } from '@/constants/theme';
 
 export default function SkeletonDashboard() {
