@@ -55,7 +55,20 @@ export const useBrandStore = create<BrandState>()(
       updateProfile: (updates) => {
         const { profile } = get();
         if (profile) {
-          set({ profile: { ...profile, ...updates } });
+          // Sanitize list fields on the way in: trim blanks and dedupe so
+          // repeated analyses can't accumulate junk keywords/themes.
+          const cleanList = (list?: string[]) =>
+            list
+              ? [...new Set(list.map(item => item.trim()).filter(Boolean))]
+              : undefined;
+          const sanitized: Partial<BrandProfile> = { ...updates };
+          const keywords = cleanList(updates.keywords);
+          if (keywords) sanitized.keywords = keywords;
+          const themes = cleanList(updates.contentThemes);
+          if (themes) sanitized.contentThemes = themes;
+          const products = cleanList(updates.productsServices);
+          if (products) sanitized.productsServices = products;
+          set({ profile: { ...profile, ...sanitized } });
         }
       },
     }),

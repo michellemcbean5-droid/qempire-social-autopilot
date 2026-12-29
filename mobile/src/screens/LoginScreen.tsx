@@ -53,7 +53,13 @@ export default function LoginScreen() {
       return;
     }
 
-    await login(email, password);
+    // The auth store's login() takes a user object + session token (it is
+    // a state setter, not a credential check) — this call previously only
+    // compiled because the parameter was typed `any`.
+    login(
+      { id: `user_${email.trim().toLowerCase()}`, email: email.trim(), name: email.split('@')[0] },
+      `session_${Date.now()}`
+    );
     if (!error) {
       navigation.navigate('MainTabs');
     }

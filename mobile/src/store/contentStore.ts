@@ -57,10 +57,16 @@ export const useContentStore = create<ContentState>()(
       error: null,
 
       addPosts: (posts) => {
-        set(state => ({
-          posts: [...state.posts, ...posts],
-          queue: [...state.queue, ...posts.filter(p => p.status === 'queued')],
-        }));
+        set(state => {
+          // Skip posts whose id already exists — regenerating content for
+          // the same batch previously duplicated posts and queue entries.
+          const existingIds = new Set(state.posts.map(p => p.id));
+          const fresh = posts.filter(p => !existingIds.has(p.id));
+          return {
+            posts: [...state.posts, ...fresh],
+            queue: [...state.queue, ...fresh.filter(p => p.status === 'queued')],
+          };
+        });
       },
 
       updatePost: (id, updates) => {
@@ -81,11 +87,17 @@ export const useContentStore = create<ContentState>()(
 
       queuePost: (id) => {
         const post = get().posts.find(p => p.id === id);
-        if (post) {
-          set(state => ({
-            queue: [...state.queue, { ...post, status: 'queued' as const }],
-          }));
-        }
+        if (!post) return;
+        // Guard: never queue the same post twice, and don't re-queue
+        // posts that already went out.
+        if (get().queue.some(p => p.id === id)) return;
+        if (post.status === 'published' || post.status === 'publishing') return;
+        set(state => ({
+          posts: state.posts.map(p =>
+            p.id === id ? { ...p, status: 'queued' as const, updatedAt: new Date().toISOString() } : p
+          ),
+          queue: [...state.queue, { ...post, status: 'queued' as const }],
+        }));
       },
 
       publishPost: async (id) => {
@@ -94,16 +106,28 @@ export const useContentStore = create<ContentState>()(
           // Simulate API call
           await new Promise(resolve => setTimeout(resolve, 2000));
           
-          set(state => ({
-            posts: state.posts.map(p => 
-              p.id === id 
-                ? { ...p, status: 'published' as const, publishedAt: new Date().toISOString() }
-                : p
-            ),
-            queue: state.queue.filter(p => p.id !== id),
-            history: [...state.history, state.posts.find(p => p.id === id)!].filter(Boolean),
-            isPublishing: false,
-          }));
+          set(state => {
+            const publishedAt = new Date().toISOString();
+            const publishedPost = state.posts.find(p => p.id === id);
+            return {
+              posts: state.posts.map(p =>
+                p.id === id
+                  ? { ...p, status: 'published' as const, publishedAt }
+                  : p
+              ),
+              queue: state.queue.filter(p => p.id !== id),
+              // History must store the PUBLISHED version of the post —
+              // previously it stored the pre-publish snapshot, so history
+              // showed the post as still queued/draft forever.
+              history: publishedPost
+                ? [
+                    ...state.history.filter(h => h.id !== id),
+                    { ...publishedPost, status: 'published' as const, publishedAt },
+                  ]
+                : state.history,
+              isPublishing: false,
+            };
+          });
         } catch (error) {
           set({ error: 'Failed to publish post', isPublishing: false });
         }
@@ -147,14 +171,16 @@ export const useContentStore = create<ContentState>()(
       getHistory: () => get().history,
       
       getStats: () => {
-        const { posts } = get();
-        return {
-          total: posts.length,
-          published: posts.filter(p => p.status === 'published').length,
-          failed: posts.filter(p => p.status === 'failed').length,
-          queued: posts.filter(p => p.status === 'queued').length,
-          draft: posts.filter(p => p.status === 'draft').length,
-        };
+        // Single pass over the posts instead of five separate filters.
+        const stats = { total: 0, published: 0, failed: 0, queued: 0, draft: 0 };
+        for (const post of get().posts) {
+          stats.total += 1;
+          if (post.status === 'published') stats.published += 1;
+          else if (post.status === 'failed') stats.failed += 1;
+          else if (post.status === 'queued') stats.queued += 1;
+          else if (post.status === 'draft') stats.draft += 1;
+        }
+        return stats;
       },
     }),
     {

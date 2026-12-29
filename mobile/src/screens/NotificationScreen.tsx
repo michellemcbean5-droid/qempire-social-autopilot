@@ -12,6 +12,7 @@ import { Button, Text, Surface, Card, IconButton, Badge } from 'react-native-pap
 
 import { useNotificationStore } from '@/store/notificationStore';
 import { colors, spacing, borderRadius, shadows } from '@/constants/theme';
+import { formatRelativeTime } from '@/utils/time';
 
 export default function NotificationScreen() {
   const { notifications, unreadCount, markAsRead, markAllAsRead, dismissNotification } = useNotificationStore();
@@ -42,17 +43,7 @@ export default function NotificationScreen() {
     }
   };
 
-  const formatTime = (timestamp: string) => {
-    const date = new Date(timestamp);
-    const now = new Date();
-    const diff = now.getTime() - date.getTime();
-    
-    if (diff < 60000) return 'Just now';
-    if (diff < 3600000) return `${Math.floor(diff / 60000)}m ago`;
-    if (diff < 86400000) return `${Math.floor(diff / 3600000)}h ago`;
-    if (diff < 604800000) return `${Math.floor(diff / 86400000)}d ago`;
-    return date.toLocaleDateString();
-  };
+  const formatTime = formatRelativeTime;
 
   return (
     <View style={styles.container}>
@@ -80,6 +71,9 @@ export default function NotificationScreen() {
           <TouchableOpacity
             style={[styles.filterChip, filter === 'all' && styles.filterChipActive]}
             onPress={() => setFilter('all')}
+            accessibilityRole="button"
+            accessibilityLabel="Show all notifications"
+            accessibilityState={{ selected: filter === 'all' }}
           >
             <Text style={[styles.filterText, filter === 'all' && styles.filterTextActive]}>
               All
@@ -88,6 +82,9 @@ export default function NotificationScreen() {
           <TouchableOpacity
             style={[styles.filterChip, filter === 'unread' && styles.filterChipActive]}
             onPress={() => setFilter('unread')}
+            accessibilityRole="button"
+            accessibilityLabel={`Show unread notifications, ${unreadCount} unread`}
+            accessibilityState={{ selected: filter === 'unread' }}
           >
             <Text style={[styles.filterText, filter === 'unread' && styles.filterTextActive]}>
               Unread
@@ -124,6 +121,9 @@ export default function NotificationScreen() {
                 !notification.read && styles.notificationUnread,
               ]}
               onPress={() => markAsRead(notification.id)}
+              accessibilityRole="button"
+              accessibilityLabel={`${notification.title}. ${notification.message}${notification.read ? '' : '. Unread'}`}
+              accessibilityHint="Marks this notification as read"
             >
               <View style={styles.notificationIcon}>
                 <IconButton
@@ -155,6 +155,7 @@ export default function NotificationScreen() {
                 iconColor={colors.textMuted}
                 onPress={() => dismissNotification(notification.id)}
                 style={styles.dismissButton}
+                accessibilityLabel={`Dismiss notification: ${notification.title}`}
               />
             </TouchableOpacity>
           ))

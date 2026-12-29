@@ -3,6 +3,13 @@ import { persist, createJSONStorage } from 'zustand/middleware';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
 
+export interface AuthUser {
+  id: string;
+  email: string;
+  name?: string;
+  [key: string]: unknown;
+}
+
 export interface PromoCodeValidation {
   valid: boolean;
   tier?: 'basic' | 'pro' | 'elite';
@@ -36,7 +43,7 @@ export function validateMasterCode(code: string): boolean {
 interface AuthState {
   // User auth
   isAuthenticated: boolean;
-  user: any | null;
+  user: AuthUser | null;
   token: string | null;
   hasCompletedOnboarding: boolean;
 
@@ -49,7 +56,7 @@ interface AuthState {
   adminToken: string | null;
 
   // Actions
-  login: (user: any, token: string) => void;
+  login: (user: AuthUser, token: string) => void;
   logout: () => void;
   completeOnboarding: () => void;
   resetOnboarding: () => void;
@@ -92,16 +99,22 @@ export const useAuthStore = create<AuthState>()(
       initializeAuth: async () => {
         // Check for stored auth state
         // In a real app, validate token with backend
-        const storedToken = await AsyncStorage.getItem('auth_token');
-        const storedAdminToken = await AsyncStorage.getItem('admin_token');
+        try {
+          const storedToken = await AsyncStorage.getItem('auth_token');
+          const storedAdminToken = await AsyncStorage.getItem('admin_token');
 
-        if (storedAdminToken) {
-          set({ isAdmin: true, adminToken: storedAdminToken });
-        }
+          if (storedAdminToken) {
+            set({ isAdmin: true, adminToken: storedAdminToken });
+          }
 
-        if (storedToken) {
-          // Validate token here in production
-          set({ isAuthenticated: true, token: storedToken });
+          if (storedToken) {
+            // Validate token here in production
+            set({ isAuthenticated: true, token: storedToken });
+          }
+        } catch (error) {
+          // Storage can be unavailable (e.g. corrupted) — start signed out
+          // instead of crashing app startup.
+          console.warn('Failed to restore auth state:', error);
         }
       },
 

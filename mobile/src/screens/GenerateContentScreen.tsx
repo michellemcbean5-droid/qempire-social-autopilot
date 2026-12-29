@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import {
   View,
   StyleSheet,
@@ -27,7 +27,7 @@ import { useSubscriptionStore } from '@/store/subscriptionStore';
 import { useNotificationStore } from '@/store/notificationStore';
 import { colors, spacing, borderRadius, shadows } from '@/constants/theme';
 import { PLATFORM_REGISTRY_MOBILE } from '@/constants/config';
-import { generateBatchContent } from '@/api/huggingface';
+import { generateBatchContentAI } from '@/services/aiContent';
 import UpgradePrompt from '@/components/UpgradePrompt';
 
 export default function GenerateContentScreen() {
@@ -47,15 +47,18 @@ export default function GenerateContentScreen() {
   const [generatedPosts, setGeneratedPosts] = useState<any[]>([]);
 
   const limits = getLimits();
-  const connectedPlatforms = platforms.filter(p => p.connected);
+  const connectedPlatforms = useMemo(
+    () => platforms.filter(p => p.connected),
+    [platforms]
+  );
 
-  const togglePlatform = (platformId: string) => {
-    setSelectedPlatforms(prev => 
-      prev.includes(platformId) 
+  const togglePlatform = useCallback((platformId: string) => {
+    setSelectedPlatforms(prev =>
+      prev.includes(platformId)
         ? prev.filter(id => id !== platformId)
         : [...prev, platformId]
     );
-  };
+  }, []);
 
   const handleGenerate = async () => {
     if (selectedPlatforms.length === 0) {
@@ -90,8 +93,8 @@ export default function GenerateContentScreen() {
         };
       });
 
-      // Call AI API for real content generation
-      const aiResults = await generateBatchContent(
+      // Generate via the multi-provider AI layer (on-device Magic fallback built in)
+      const aiResults = await generateBatchContentAI(
         profile?.brandName || 'Q-Empire',
         profile?.description || 'AI-powered social media automation',
         profile?.tone || 'professional',
@@ -136,7 +139,7 @@ export default function GenerateContentScreen() {
       addNotification({
         type: 'success',
         title: 'AI Content Generated',
-        message: `Successfully generated ${posts.length} posts using Mistral-7B AI for ${selectedPlatforms.length} platforms.`,
+        message: `Successfully generated ${posts.length} posts using Q-Empire AI for ${selectedPlatforms.length} platforms.`,
       });
     } catch (error) {
       console.error('Content generation error:', error);

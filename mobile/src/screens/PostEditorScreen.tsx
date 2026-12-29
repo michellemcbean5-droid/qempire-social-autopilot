@@ -16,6 +16,7 @@ import { useContentStore } from '@/store/contentStore';
 import { useNotificationStore } from '@/store/notificationStore';
 import { colors, spacing, borderRadius, shadows } from '@/constants/theme';
 import { PLATFORM_REGISTRY_MOBILE } from '@/constants/config';
+import { normalizeHashtagInput } from '@/utils/text';
 
 export default function PostEditorScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
@@ -73,7 +74,7 @@ export default function PostEditorScreen() {
       
       updatePost(post.id, {
         content,
-        hashtags: hashtags.split(' ').filter(h => h.startsWith('#')),
+        hashtags: normalizeHashtagInput(hashtags),
         characterCount: content.length,
       });
 
