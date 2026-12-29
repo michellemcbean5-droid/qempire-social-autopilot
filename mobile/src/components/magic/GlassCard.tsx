@@ -8,13 +8,15 @@ interface GlassCardProps {
   style?: StyleProp<ViewStyle>;
   /** Stronger glow on the aura accent color */
   accentGlow?: boolean;
+  /** Optional label so screen readers can announce the card as one unit. */
+  accessibilityLabel?: string;
 }
 
 /**
  * Glassmorphism card with an aura-tinted glow border.
  * Uses layered translucency so it works on every device without native blur deps.
  */
-export default function GlassCard({ children, style, accentGlow = false }: GlassCardProps) {
+export default function GlassCard({ children, style, accentGlow = false, accessibilityLabel }: GlassCardProps) {
   const aura = useCurrentAura();
   const magicIntensity = useMagicStore(s => s.magicIntensity);
   const glowEnabled = useMagicStore(s => s.glowEffectsEnabled);
@@ -22,7 +24,11 @@ export default function GlassCard({ children, style, accentGlow = false }: Glass
   const glowOpacity = glowEnabled ? intensityToGlowOpacity(magicIntensity) : 0;
 
   return (
-    <View style={[styles.outer, style]}>
+    <View
+      style={[styles.outer, style]}
+      accessible={!!accessibilityLabel}
+      accessibilityLabel={accessibilityLabel}
+    >
       <View
         style={[
           styles.glow,

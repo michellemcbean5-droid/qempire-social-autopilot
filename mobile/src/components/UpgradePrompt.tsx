@@ -85,14 +85,21 @@ export default function UpgradePrompt({ visible, onDismiss, feature }: UpgradePr
           </Surface>
         </Dialog.Content>
         <Dialog.Actions>
-          <Button onPress={onDismiss} textColor={colors.textSecondary}>
+          <Button
+            onPress={onDismiss}
+            textColor={colors.textSecondary}
+            accessibilityLabel="Maybe later"
+            accessibilityHint="Dismisses this upgrade prompt"
+          >
             Maybe Later
           </Button>
-          <Button 
-            onPress={handleUpgrade} 
+          <Button
+            onPress={handleUpgrade}
             textColor={colors.warmGold}
             buttonColor={colors.warmGold + '20'}
             style={styles.upgradeButton}
+            accessibilityLabel="Upgrade now"
+            accessibilityHint="Opens subscription options"
           >
             Upgrade Now
           </Button>

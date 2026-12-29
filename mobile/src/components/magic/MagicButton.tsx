@@ -20,6 +20,9 @@ interface MagicButtonProps {
   style?: StyleProp<ViewStyle>;
   textStyle?: StyleProp<TextStyle>;
   variant?: 'primary' | 'ghost';
+  /** Defaults to the button title when not provided. */
+  accessibilityLabel?: string;
+  accessibilityHint?: string;
 }
 
 /**
@@ -33,6 +36,8 @@ export default function MagicButton({
   style,
   textStyle,
   variant = 'primary',
+  accessibilityLabel,
+  accessibilityHint,
 }: MagicButtonProps) {
   const aura = useCurrentAura();
   const magicIntensity = useMagicStore(s => s.magicIntensity);
@@ -56,6 +61,10 @@ export default function MagicButton({
           onPressIn={handlePressIn}
           onPressOut={handlePressOut}
           disabled={disabled}
+          accessibilityRole="button"
+          accessibilityLabel={accessibilityLabel ?? title}
+          accessibilityHint={accessibilityHint}
+          accessibilityState={{ disabled }}
           style={[styles.ghost, { borderColor: `${aura.accent}66` }]}
         >
           <Text style={[styles.ghostText, { color: aura.accent }, textStyle]}>{title}</Text>
@@ -84,6 +93,10 @@ export default function MagicButton({
         onPressOut={handlePressOut}
         disabled={disabled}
         activeOpacity={0.9}
+        accessibilityRole="button"
+        accessibilityLabel={accessibilityLabel ?? title}
+        accessibilityHint={accessibilityHint}
+        accessibilityState={{ disabled }}
       >
         <LinearGradient
           colors={[aura.accent, aura.accentAlt]}

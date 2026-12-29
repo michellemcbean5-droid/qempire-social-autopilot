@@ -49,8 +49,8 @@ function ErrorFallback({ error, onReset }: { error: Error | null; onReset: () =>
   return (
     <View style={styles.container}>
       <Surface style={styles.card}>
-        <Text style={styles.icon}>🛠️</Text>
-        <Text style={styles.title}>Something went wrong</Text>
+        <Text style={styles.icon} accessibilityElementsHidden>🛠️</Text>
+        <Text style={styles.title} accessibilityRole="header">Something went wrong</Text>
         <Text style={styles.subtitle}>
           We've encountered an unexpected error. Don't worry, your data is safe.
         </Text>
@@ -70,16 +70,20 @@ function ErrorFallback({ error, onReset }: { error: Error | null; onReset: () =>
             style={styles.button}
             buttonColor={colors.royalBlue}
             icon="refresh"
+            accessibilityLabel="Try again"
+            accessibilityHint="Retries loading this screen"
           >
             Try Again
           </Button>
-          
+
           <Button
             mode="outlined"
             onPress={() => navigation.navigate('Support')}
             style={styles.button}
             textColor={colors.textSecondary}
             icon="help-circle"
+            accessibilityLabel="Get help"
+            accessibilityHint="Opens the support screen"
           >
             Get Help
           </Button>

@@ -5,7 +5,11 @@ import { colors, spacing, borderRadius, shadows } from '@/constants/theme';
 
 export default function SkeletonDashboard() {
   return (
-    <View style={styles.container}>
+    <View style={styles.container}
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      accessibilityLabel="Loading dashboard"
+      accessibilityRole="progressbar">
       <Surface style={styles.header}>
         <View style={styles.headerRow}>
           <View style={styles.headerText}>

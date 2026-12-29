@@ -5,7 +5,11 @@ import { colors, spacing, borderRadius, shadows } from '@/constants/theme';
 
 export default function SkeletonAnalytics() {
   return (
-    <View style={styles.container}>
+    <View style={styles.container}
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      accessibilityLabel="Loading analytics"
+      accessibilityRole="progressbar">
       <Surface style={styles.header}>
         <View style={[styles.skeletonLine, { width: '40%', height: 24, marginBottom: 8 }]} />
         <View style={[styles.skeletonLine, { width: '60%', height: 14 }]} />
