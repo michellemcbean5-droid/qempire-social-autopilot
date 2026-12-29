@@ -6,7 +6,7 @@ import { Platform } from 'react-native';
 export async function registerForPushNotifications() {
   if (!Device.isDevice) {
     console.log('Push notifications not available on simulator');
-    return;
+    return undefined;
   }
 
   const { status: existingStatus } = await Notifications.getPermissionsAsync();
@@ -19,7 +19,7 @@ export async function registerForPushNotifications() {
 
   if (finalStatus !== 'granted') {
     console.log('Push notification permission not granted');
-    return;
+    return undefined;
   }
 
   try {
@@ -31,6 +31,8 @@ export async function registerForPushNotifications() {
   } catch (error) {
     console.error('Error getting push token:', error);
   }
+
+  return undefined;
 
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync('default', {

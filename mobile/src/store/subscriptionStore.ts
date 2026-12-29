@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { SUBSCRIPTION_TIERS, SUBSCRIPTION_LIMITS } from '@/constants/config';
+import { SUBSCRIPTION_LIMITS } from '@/constants/config';
 import { validatePromoCode, validateMasterCode } from './authStore';
 
 export type Tier = 'free' | 'basic' | 'pro' | 'elite';

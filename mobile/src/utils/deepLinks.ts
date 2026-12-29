@@ -1,5 +1,5 @@
 import * as Linking from 'expo-linking';
-import { useEffect } from 'react';
+
 
 const prefix = 'qempire://';
 
