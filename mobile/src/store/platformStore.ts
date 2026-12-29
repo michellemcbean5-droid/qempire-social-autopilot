@@ -70,6 +70,15 @@ export const usePlatformStore = create<PlatformState>()(
       setPlatforms: (platforms) => set({ platforms }),
 
       connectPlatform: async (id, credentials) => {
+        // Reject empty credential sets instead of "connecting" a platform
+        // that can never post.
+        const hasCredential = credentials
+          ? Object.values(credentials).some(v => typeof v === 'string' && v.trim().length > 0)
+          : false;
+        if (!hasCredential) {
+          set({ error: 'Please provide credentials to connect this platform', isLoading: false });
+          return;
+        }
         set({ isLoading: true, error: null });
         try {
           // Simulate API connection
@@ -131,13 +140,18 @@ export const usePlatformStore = create<PlatformState>()(
       },
 
       initializePlatforms: async () => {
-        // Load from storage or API
-        const stored = await AsyncStorage.getItem('platform-storage');
-        if (stored) {
-          const parsed = JSON.parse(stored);
-          if (parsed.state?.platforms) {
-            set({ platforms: parsed.state.platforms });
+        // Load from storage or API. Corrupt stored JSON must not crash
+        // startup — fall back to the default platform list.
+        try {
+          const stored = await AsyncStorage.getItem('platform-storage');
+          if (stored) {
+            const parsed = JSON.parse(stored);
+            if (Array.isArray(parsed.state?.platforms)) {
+              set({ platforms: parsed.state.platforms });
+            }
           }
+        } catch (error) {
+          console.warn('Failed to restore platforms from storage:', error);
         }
       },
     }),

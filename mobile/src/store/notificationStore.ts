@@ -41,15 +41,20 @@ export const useNotificationStore = create<NotificationState>()(
       addNotification: (notification) => {
         const newNotification: Notification = {
           ...notification,
-          id: `notif_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+          id: `notif_${Date.now()}_${Math.random().toString(36).slice(2, 11)}`,
           timestamp: new Date().toISOString(),
           read: false,
         };
-        
-        set(state => ({
-          notifications: [newNotification, ...state.notifications].slice(0, 100), // Keep last 100
-          unreadCount: state.unreadCount + 1,
-        }));
+
+        set(state => {
+          const notifications = [newNotification, ...state.notifications].slice(0, 100); // Keep last 100
+          return {
+            notifications,
+            // Recompute from the capped list — a bare +1 desynced the
+            // badge whenever the 100-item cap dropped an unread item.
+            unreadCount: notifications.filter(n => !n.read).length,
+          };
+        });
       },
 
       markAsRead: (id) => {

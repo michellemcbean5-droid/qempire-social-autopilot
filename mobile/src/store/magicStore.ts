@@ -48,6 +48,9 @@ export const useMagicStore = create<MagicSettingsState>()(
       },
 
       setMagicIntensity: (value) => {
+        // Guard against NaN from slider edge cases — NaN would poison
+        // every intensity-derived render value.
+        if (!Number.isFinite(value)) return;
         set({ magicIntensity: Math.max(0, Math.min(100, Math.round(value))) });
       },
 

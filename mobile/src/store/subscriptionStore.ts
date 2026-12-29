@@ -114,6 +114,11 @@ export const useSubscriptionStore = create<SubscriptionState>()(
             currentTier: 'free',
             isPremium: false,
             expiryDate: null,
+            // Clear promo/trial residue too — previously an expired promo
+            // left promoCodeApplied and discountApplied set forever.
+            trialEndDate: null,
+            promoCodeApplied: null,
+            discountApplied: 0,
           });
         }
         return !isExpired;
