@@ -1,6 +1,37 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Constants from 'expo-constants';
+
+export interface PromoCodeValidation {
+  valid: boolean;
+  tier?: 'basic' | 'pro' | 'elite';
+  discount?: number;
+  duration?: number;
+}
+
+// Public promo codes — these are displayed to users in PromoCodeScreen.
+const PROMO_CODES: Record<string, { tier: 'basic' | 'pro' | 'elite'; discount: number; duration: number }> = {
+  WELCOME50: { tier: 'basic', discount: 0.5, duration: 30 },
+  PROTRIAL: { tier: 'pro', discount: 1, duration: 14 },
+  ELITE2024: { tier: 'elite', discount: 0.25, duration: 7 },
+  LAUNCH: { tier: 'pro', discount: 0.3, duration: 30 },
+  FRIEND: { tier: 'basic', discount: 0.2, duration: 30 },
+};
+
+export function validatePromoCode(code: string): PromoCodeValidation {
+  const promo = PROMO_CODES[code.trim().toUpperCase()];
+  if (!promo) return { valid: false };
+  return { valid: true, ...promo };
+}
+
+export function validateMasterCode(code: string): boolean {
+  // Master code is injected at build time via app.json "extra" (masterCode),
+  // following the admin-credentials pattern in AdminLoginScreen. Never hardcoded.
+  // If none is configured for this build, no master code is valid.
+  const configured = (Constants.expoConfig?.extra?.masterCode as string | undefined) ?? '';
+  return configured.length > 0 && code.trim() === configured;
+}
 
 interface AuthState {
   // User auth
@@ -8,6 +39,10 @@ interface AuthState {
   user: any | null;
   token: string | null;
   hasCompletedOnboarding: boolean;
+
+  isLoading: boolean;
+  error: string | null;
+  clearError: () => void;
 
   // Admin auth
   isAdmin: boolean;
@@ -27,8 +62,11 @@ interface AuthState {
 
 export const useAuthStore = create<AuthState>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       isAuthenticated: false,
+      isLoading: false,
+      error: null,
+      clearError: () => set({ error: null }),
       user: null,
       token: null,
       hasCompletedOnboarding: false,

@@ -1,29 +1,12 @@
 import React, { useState } from 'react';
-import {
-  View,
-  StyleSheet,
-  ScrollView,
-  KeyboardAvoidingView,
-  Platform,
-  TouchableOpacity,
-} from 'react-native';
-import {
-  Button,
-  Text,
-  TextInput,
-  Surface,
-  Chip,
-  IconButton,
-  ProgressBar,
-  HelperText,
-  Card,
-} from 'react-native-paper';
+import { View, StyleSheet, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
+import { Button, Text, TextInput, Surface, Chip, ProgressBar, HelperText, Card } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import { RootStackParamList } from '@/navigation';
 import { useBrandStore } from '@/store/brandStore';
-import { useSubscriptionStore } from '@/store/subscriptionStore';
+
 import { useNotificationStore } from '@/store/notificationStore';
 import { colors, spacing, borderRadius, shadows } from '@/constants/theme';
 import UpgradePrompt from '@/components/UpgradePrompt';
@@ -31,8 +14,7 @@ import { analyzeWebsite, isValidURL } from '@/api/websiteAnalyzer';
 
 export default function WebsiteAnalysisScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { profile, setProfile, setAnalyzing, setError, isAnalyzing, analysisError } = useBrandStore();
-  const { currentTier, getLimits } = useSubscriptionStore();
+  const { profile, setProfile, setAnalyzing, setError, isAnalyzing } = useBrandStore();
   const { addNotification } = useNotificationStore();
   
   const [url, setUrl] = useState('');
@@ -40,7 +22,6 @@ export default function WebsiteAnalysisScreen() {
   const [analysisProgress, setAnalysisProgress] = useState(0);
   const [urlError, setUrlError] = useState('');
 
-  const limits = getLimits();
 
   const validateUrl = (url: string) => {
     return isValidURL(url);
@@ -260,7 +241,7 @@ export default function WebsiteAnalysisScreen() {
 
               <Button
                 mode="contained"
-                onPress={() => navigation.navigate('GenerateContent')}
+                onPress={() => navigation.navigate('GenerateContent', {})}
                 style={styles.generateButton}
                 buttonColor={colors.electricPurple}
                 icon="auto-fix"

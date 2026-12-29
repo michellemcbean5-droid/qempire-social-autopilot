@@ -1,33 +1,16 @@
 import React, { useState } from 'react';
-import {
-  View,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  Linking,
-} from 'react-native';
-import {
-  Button,
-  Text,
-  Surface,
-  Chip,
-  Card,
-  IconButton,
-  Divider,
-  ProgressBar,
-  List,
-  Badge,
-} from 'react-native-paper';
+import { View, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { Button, Text, Surface, Chip, Card, IconButton, Divider } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import { RootStackParamList } from '@/navigation';
-import { useAuthStore } from '@/store/authStore';
+
 import { useSubscriptionStore } from '@/store/subscriptionStore';
 import { useNotificationStore } from '@/store/notificationStore';
 import { colors, spacing, borderRadius, shadows } from '@/constants/theme';
 import { SUBSCRIPTION_LIMITS, SUBSCRIPTION_TIERS } from '@/constants/config';
-import { APP_CONFIG } from '@/constants/config';
+
 import UpgradePrompt from '@/components/UpgradePrompt';
 
 const TIER_CONFIG = {
@@ -72,13 +55,11 @@ const FEATURES = [
 
 export default function SubscriptionScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { user } = useAuthStore();
-  const { currentTier, setTier, applyPromoCode, applyMasterCode, promoCodeApplied, discountApplied } = useSubscriptionStore();
+  const { currentTier, setTier, promoCodeApplied, discountApplied } = useSubscriptionStore();
   const { addNotification } = useNotificationStore();
   
   const [selectedTier, setSelectedTier] = useState<string>(currentTier);
   const [showUpgrade, setShowUpgrade] = useState(false);
-  const [showPromoInput, setShowPromoInput] = useState(false);
 
   const handleSelectTier = (tier: string) => {
     setSelectedTier(tier);

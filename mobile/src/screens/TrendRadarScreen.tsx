@@ -8,15 +8,7 @@ import MagicButton from '@/components/magic/MagicButton';
 import { useCurrentAura } from '@/store/magicStore';
 import { useBrandStore } from '@/store/brandStore';
 import { colors, spacing, typography } from '@/constants/theme';
-import {
-  SEED_TRENDS,
-  Trend,
-  TrendCategory,
-  TrendRecommendation,
-  filterTrends,
-  rankTrends,
-  recommend,
-} from '@/services/magic/trendEngine';
+import { SEED_TRENDS, TrendCategory, TrendRecommendation, filterTrends, rankTrends, recommend } from '@/services/magic/trendEngine';
 
 const CATEGORY_META: Record<TrendCategory, { emoji: string; color: string }> = {
   viral: { emoji: '🔥', color: colors.hotPink },
@@ -51,7 +43,7 @@ function TrendCard({ rec }: { rec: TrendRecommendation }) {
           : Math.round(trend.volume / 1000) + 'K'} mentions · Heat {trend.heat}/100 · {trend.momentum > 0 ? '+' : ''}{trend.momentum}%
       </Text>
       <View style={styles.heatBar}>
-        <View style={[styles.heatFill, { width: trend.heat + '%', backgroundColor: cat.color }]} />
+        <View style={[styles.heatFill, { width: `${trend.heat}%`, backgroundColor: cat.color }]} />
       </View>
       <Text style={styles.reason}>{rec.reason}</Text>
       <Text style={styles.angle}>💡 {rec.suggestedAngle}</Text>

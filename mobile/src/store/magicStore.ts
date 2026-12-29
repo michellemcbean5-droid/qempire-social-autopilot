@@ -38,7 +38,7 @@ const DEFAULTS = {
 
 export const useMagicStore = create<MagicSettingsState>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       ...DEFAULTS,
 
       setAura: (auraId) => {

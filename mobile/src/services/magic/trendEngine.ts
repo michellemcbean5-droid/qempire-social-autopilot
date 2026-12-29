@@ -51,7 +51,7 @@ const ANGLES: Record<TrendCategory, string[]> = {
   ],
 };
 
-export function classifyTrend(heat: number, momentum: number, windowHours: number): TrendCategory {
+export function classifyTrend(_heat: number, momentum: number, windowHours: number): TrendCategory {
   if (windowHours <= 12 && momentum >= 50) return 'viral';
   if (momentum >= 20) return 'rising';
   if (windowHours >= 72) return 'evergreen';

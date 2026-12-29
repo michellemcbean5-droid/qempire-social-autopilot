@@ -7,22 +7,11 @@ import {
   Linking,
   Share,
 } from 'react-native';
-import {
-  Button,
-  Text,
-  Surface,
-  Chip,
-  Card,
-  IconButton,
-  Divider,
-  List,
-  TextInput,
-  HelperText,
-} from 'react-native-paper';
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { Button, Text, Surface, Card, IconButton, TextInput } from 'react-native-paper';
 
-import { RootStackParamList } from '@/navigation';
+
+
+
 import { useNotificationStore } from '@/store/notificationStore';
 import { colors, spacing, borderRadius, shadows } from '@/constants/theme';
 import { APP_CONFIG } from '@/constants/config';
@@ -86,7 +75,6 @@ const SUPPORT_CHANNELS = [
 ];
 
 export default function SupportScreen() {
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { addNotification } = useNotificationStore();
   
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
